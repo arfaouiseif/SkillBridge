@@ -1,4 +1,5 @@
-import { Prisma } from '@prisma/client';
+import { Prisma, ReviewTag } from '@prisma/client';
+import { averageRating } from './rating';
 
 // Tells Prisma to also load each user's skills (with the skill details)
 export const userInclude = {
@@ -16,6 +17,8 @@ export function toPublicUserResponse(user: UserWithSkills) {
     university: user.university,
     year: user.year,
     city: user.city,
+    averageRating : averageRating(user.ratingSum, user.ratingCount),
+    reviewCount : user.ratingCount,
     skills: user.skills.map((s) => ({
       skillId: s.skillId,
       type: s.type,

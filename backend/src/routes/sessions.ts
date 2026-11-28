@@ -6,6 +6,7 @@ import { toTunisTime } from '../time';
 import { validationError } from '../validation';
 import { requireAuth } from '../middleware/auth';
 import { Prisma } from '@prisma/client';
+import { reviewInclude, toReviewResponse } from '../review';
 
 const createSessionSchema = z.object({
   teacherId: z.number().int(),
@@ -22,6 +23,16 @@ const listQuerySchema = z.object({
 
 const statusSchema = z.object({
   status: z.enum(['accepted', 'declined', 'cancelled', 'completed']),
+});
+
+const createReviewSchema = z.object({
+  rating: z.number().int().min(1).max(5),
+  comment: z.string().trim().max(500).nullable().optional(),
+  tags: z
+    .array(z.enum(['clear_explanations', 'patient', 'well_prepared', 'friendly', 'flexible', 'practical']))
+    .max(4)
+    .refine((tags) => new Set(tags).size === tags.length, { message: 'Tags must be unique' })
+    .optional(),
 });
 
 export const sessionsRouter = Router();
@@ -277,4 +288,70 @@ sessionsRouter.patch('/:id/status', async (req, res) => {
   }
 
   res.json(toSessionResponse(result));
+});
+// Review a completed session (learner only, once)
+sessionsRouter.post('/:id/review', async (req, res) => {
+  const userId = res.locals.userId as number;
+  const id = Number(req.params.id);
+
+  const parsed = createReviewSchema.safeParse(req.body);
+  if (!parsed.success) {
+    res.status(400).json(validationError(parsed.error));
+    return;
+  }
+  const { rating, comment, tags } = parsed.data;
+
+  const session = Number.isInteger(id)
+    ? await prisma.session.findUnique({ where: { id }, include: { review: { select: { id: true } } } })
+    : null;
+
+  // A session you are not part of looks like it does not exist
+  if (!session || (session.teacherId !== userId && session.learnerId !== userId)) {
+    res.status(404).json({ message: 'Session not found' });
+    return;
+  }
+  if (session.learnerId !== userId) {
+    res.status(403).json({ message: 'Only the learner can review a session' });
+    return;
+  }
+  if (session.status !== 'completed') {
+    res.status(409).json({ message: 'Only a completed session can be reviewed' });
+    return;
+  }
+  if (session.review) {
+    res.status(409).json({ message: 'This session has already been reviewed' });
+    return;
+  }
+
+  try {
+    // Save the review and update the teacher's totals together
+    const review = await prisma.$transaction(async (tx) => {
+      const created = await tx.review.create({
+        data: {
+          sessionId: id,
+          teacherId: session.teacherId,
+          learnerId: userId,
+          rating,
+          comment: comment || null,
+          tags: tags ?? [],
+        },
+        include: reviewInclude,
+      });
+      await tx.user.update({
+        where: { id: session.teacherId },
+        data: { ratingSum: { increment: rating }, ratingCount: { increment: 1 } },
+      });
+      return created;
+    });
+
+    res.status(201).json(toReviewResponse(review));
+  } catch (error) {
+    // Two reviews sent at the same time: the unique constraint refuses the second one
+    // (the transaction is cancelled, so the totals are not updated twice)
+    if (error instanceof Prisma.PrismaClientKnownRequestError && error.code === 'P2002') {
+      res.status(409).json({ message: 'This session has already been reviewed' });
+      return;
+    }
+    throw error;
+  }
 });

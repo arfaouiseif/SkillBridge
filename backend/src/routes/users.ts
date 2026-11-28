@@ -5,7 +5,7 @@ import { requireAuth } from '../middleware/auth';
 import { z } from 'zod'
 import { validationError } from '../validation';
 import {Prisma } from '@prisma/client';
-
+import { reviewInclude, toReviewResponse } from '../review';
 
 const updateProfileSchema = z.object({
   name: z.string().trim().min(2),
@@ -39,6 +39,11 @@ const searchSchema = z.object({
   q: z.string().trim().optional(),
   page: z.coerce.number().int().min(1).default(1),
   pageSize: z.coerce.number().int().min(1).max(50).default(20),
+});
+
+const reviewsQuerySchema = z.object({
+  page: z.coerce.number().int().min(1).default(1),
+  pageSize: z.coerce.number().int().min(1).max(50).default(10),
 });
 
 
@@ -159,4 +164,39 @@ usersRouter.get('/:id', async (req, res) => {
   }
 
   res.json(toPublicUserResponse(user));
+});
+
+// Reviews received by a user as a teacher, most recent first
+usersRouter.get('/:id/reviews', async (req, res) => {
+  const id = Number(req.params.id);
+  const user = Number.isInteger(id)
+    ? await prisma.user.findUnique({ where: { id }, select: { id: true } })
+    : null;
+
+  if (!user) {
+    res.status(404).json({ message: 'User not found' });
+    return;
+  }
+
+  const parsed = reviewsQuerySchema.safeParse(req.query);
+  if (!parsed.success) {
+    res.status(400).json(validationError(parsed.error));
+    return;
+  }
+  const { page, pageSize } = parsed.data;
+
+  const where: Prisma.ReviewWhereInput = { teacherId: id };
+
+  const [total, reviews] = await Promise.all([
+    prisma.review.count({ where }),
+    prisma.review.findMany({
+      where,
+      include: reviewInclude,
+      orderBy: [{ createdAt: 'desc' }, { id: 'desc' }],
+      skip: (page - 1) * pageSize,
+      take: pageSize,
+    }),
+  ]);
+
+  res.json({ items: reviews.map(toReviewResponse), page, pageSize, total });
 });
