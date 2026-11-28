@@ -42,6 +42,14 @@ enum SessionStatus {
   completed
   cancelled
 }
+enum ReviewTag {
+  clear_explanations
+  patient
+  well_prepared
+  friendly
+  flexible
+  practical
+}
 
 model User {
   id           Int         @id @default(autoincrement())
@@ -60,6 +68,10 @@ model User {
   conversationsAsA Conversation[] @relation("ConversationUserA")
   conversationsAsB Conversation[] @relation("ConversationUserB")
   sentMessages     Message[]
+  ratingSum       Int      @default(0) @map("rating_sum")
+  ratingCount     Int      @default(0) @map("rating_count")
+  reviewsReceived Review[] @relation("ReviewsReceived")
+  reviewsWritten  Review[] @relation("ReviewsWritten")
 
   @@map("users")
 }
@@ -111,6 +123,7 @@ model Session {
   meetingLink String?       @map("meeting_link")
   createdAt   DateTime      @default(now()) @map("created_at")
   updatedAt   DateTime      @updatedAt @map("updated_at")
+  review Review?
 
   teacher User  @relation("TeacherSessions", fields: [teacherId], references: [id], onDelete: Cascade)
   learner User  @relation("LearnerSessions", fields: [learnerId], references: [id], onDelete: Cascade)
@@ -150,4 +163,21 @@ model Message {
 
   @@index([conversationId, id])
   @@map("messages")
+}
+model Review {
+  id        Int         @id @default(autoincrement())
+  sessionId Int         @unique @map("session_id") // one review per session
+  teacherId Int         @map("teacher_id")
+  learnerId Int         @map("learner_id")
+  rating    Int
+  comment   String?
+  tags      ReviewTag[]
+  createdAt DateTime    @default(now()) @map("created_at")
+
+  session Session @relation(fields: [sessionId], references: [id], onDelete: Cascade)
+  teacher User    @relation("ReviewsReceived", fields: [teacherId], references: [id], onDelete: Cascade)
+  learner User    @relation("ReviewsWritten", fields: [learnerId], references: [id], onDelete: Cascade)
+
+  @@index([teacherId, createdAt])
+  @@map("reviews")
 }

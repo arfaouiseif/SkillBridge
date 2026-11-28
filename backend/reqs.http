@@ -429,3 +429,93 @@ Authorization: Bearer {{loginHela.response.body.token}}
 Content-Type: application/json
 
 { "status": "cancelled" }
+
+
+
+### Karim's profile (expect averageRating 4.7 and reviewCount 3)
+GET {{baseUrl}}/users/2
+Authorization: Bearer {{login.response.body.token}}
+
+### Karim's reviews (expect 3, most recent first, each with learner and skill)
+GET {{baseUrl}}/users/2/reviews
+Authorization: Bearer {{login.response.body.token}}
+
+### Second page of 2 (expect 1 item, total 3)
+GET {{baseUrl}}/users/2/reviews?pageSize=2&page=2
+Authorization: Bearer {{login.response.body.token}}
+
+### Ratings show up on search results too (expect averageRating on each user)
+GET {{baseUrl}}/users?q=a
+Authorization: Bearer {{login.response.body.token}}
+
+### Unknown user (expect 404)
+GET {{baseUrl}}/users/9999/reviews
+Authorization: Bearer {{login.response.body.token}}
+
+### My completed sessions as a learner (expect the demo session with Karim, hasReview false)
+# @name doneSessions
+GET {{baseUrl}}/sessions?status=completed&role=learner
+Authorization: Bearer {{login.response.body.token}}
+
+### Karim (the teacher) cannot review it (expect 403)
+POST {{baseUrl}}/sessions/{{doneSessions.response.body.$[0].id}}/review
+Authorization: Bearer {{loginKarim.response.body.token}}
+Content-Type: application/json
+
+{ "rating": 5 }
+
+### A stranger cannot (Hela, expect 404)
+POST {{baseUrl}}/sessions/{{doneSessions.response.body.$[0].id}}/review
+Authorization: Bearer {{loginHela.response.body.token}}
+Content-Type: application/json
+
+{ "rating": 5 }
+
+### Invalid rating (expect 400)
+POST {{baseUrl}}/sessions/{{doneSessions.response.body.$[0].id}}/review
+Authorization: Bearer {{login.response.body.token}}
+Content-Type: application/json
+
+{ "rating": 6 }
+
+### Duplicate tags (expect 400)
+POST {{baseUrl}}/sessions/{{doneSessions.response.body.$[0].id}}/review
+Authorization: Bearer {{login.response.body.token}}
+Content-Type: application/json
+
+{ "rating": 5, "tags": ["patient", "patient"] }
+
+### Sarah reviews it (expect 201 with learner and skill Python)
+POST {{baseUrl}}/sessions/{{doneSessions.response.body.$[0].id}}/review
+Authorization: Bearer {{login.response.body.token}}
+Content-Type: application/json
+
+{ "rating": 5, "comment": "Great first Python session!", "tags": ["clear_explanations", "patient"] }
+
+### Reviewing it again (expect 409)
+POST {{baseUrl}}/sessions/{{doneSessions.response.body.$[0].id}}/review
+Authorization: Bearer {{login.response.body.token}}
+Content-Type: application/json
+
+{ "rating": 1 }
+
+### Karim's profile again (expect averageRating 4.8 and reviewCount 4)
+GET {{baseUrl}}/users/2
+Authorization: Bearer {{login.response.body.token}}
+
+### Sarah's sessions again (expect hasReview true on that session)
+GET {{baseUrl}}/sessions?status=completed&role=learner
+Authorization: Bearer {{login.response.body.token}}
+
+### A session that is not completed (use the id of the earlier Dec 1 booking, expect 409)
+POST {{baseUrl}}/sessions/{{sarahRequest.response.body.id}}/review
+Authorization: Bearer {{login.response.body.token}}
+Content-Type: application/json
+
+{ "rating": 5 }
+
+### Without a token (expect 401)
+POST {{baseUrl}}/sessions/1/review
+Content-Type: application/json
+
+{ "rating": 5 }

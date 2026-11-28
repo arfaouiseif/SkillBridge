@@ -5,6 +5,7 @@ export const sessionInclude = {
   teacher: { select: { id: true, name: true } },
   learner: { select: { id: true, name: true } },
   skill: true,
+  review: { select: {id: true}},
 } satisfies Prisma.SessionInclude;
 
 export type SessionWithRelations = Prisma.SessionGetPayload<{ include: typeof sessionInclude }>;
@@ -22,5 +23,6 @@ export function toSessionResponse(s: SessionWithRelations) {
     message: s.message,
     meetingLink: s.meetingLink,
     createdAt: s.createdAt.toISOString(),
+    hasReview: s.review !== null,
   };
 }

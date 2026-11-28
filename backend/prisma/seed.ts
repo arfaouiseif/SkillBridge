@@ -1,4 +1,4 @@
-import { PrismaClient, SkillCategory, SkillLevel, SkillMode } from '@prisma/client';
+import { PrismaClient, SkillCategory, SkillLevel, SkillMode, ReviewTag } from '@prisma/client';
 import bcrypt from 'bcryptjs';
 
 const prisma = new PrismaClient();
@@ -99,6 +99,57 @@ async function seedConversation(
     data: { updatedAt: rows[rows.length - 1].createdAt },
   });
 }
+const DEMO_NOTE = 'Demo session (seed)'; // marks the sessions created by the seed
+
+// A completed session in the past
+async function seedCompletedSession(
+  learnerName: string,
+  teacherName: string,
+  skillName: string,
+  daysAgo: number,
+) {
+  const learner = await prisma.user.findUniqueOrThrow({ where: { email: emailFor(learnerName) } });
+  const teacher = await prisma.user.findUniqueOrThrow({ where: { email: emailFor(teacherName) } });
+  const skill = await prisma.skill.findUniqueOrThrow({ where: { name: skillName } });
+
+  const endAt = new Date(Date.now() - daysAgo * 24 * 60 * 60 * 1000);
+  const startAt = new Date(endAt.getTime() - 60 * 60 * 1000);
+
+  return prisma.session.create({
+    data: {
+      teacherId: teacher.id,
+      learnerId: learner.id,
+      skillId: skill.id,
+      startAt,
+      endAt,
+      status: 'completed',
+      message: DEMO_NOTE,
+    },
+  });
+}
+
+// A completed session and its review
+async function seedReview(
+  learnerName: string,
+  teacherName: string,
+  skillName: string,
+  daysAgo: number,
+  rating: number,
+  comment: string,
+  tags: ReviewTag[],
+) {
+  const session = await seedCompletedSession(learnerName, teacherName, skillName, daysAgo);
+  await prisma.review.create({
+    data: {
+      sessionId: session.id,
+      teacherId: session.teacherId,
+      learnerId: session.learnerId,
+      rating,
+      comment,
+      tags,
+    },
+  });
+}
 
 
 async function main() {
@@ -163,6 +214,48 @@ async function main() {
     ],
     2,
   );
+  // 4. Demo completed sessions and reviews
+  // Remove the previous demo sessions first (their reviews are removed with them)
+  await prisma.session.deleteMany({ where: { message: DEMO_NOTE } });
+
+  await seedReview('Nour Hamdi', 'Karim Trabelsi', 'Python', 21, 5, 'Very clear explanations, I finally understand loops.', ['clear_explanations', 'patient']);
+  await seedReview('Fedi Naceur', 'Karim Trabelsi', 'Python', 14, 5, 'Practical and well prepared. We built a small script together.', ['well_prepared', 'practical']);
+  await seedReview('Youssef Maatoug', 'Karim Trabelsi', 'Linux', 9, 4, 'Good session, a bit fast at the end.', ['clear_explanations']);
+
+  await seedReview('Hela Sassi', 'Amine Gharbi', 'Basic plumbing', 18, 5, 'Fixed my leaking tap in one hour and showed me how.', ['practical', 'patient']);
+  await seedReview('Léa Mansour', 'Amine Gharbi', 'Painting walls', 6, 4, 'Great tips for clean edges.', ['friendly']);
+
+  await seedReview('Karim Trabelsi', 'Léa Mansour', 'Guitar', 16, 5, 'Patient and fun, I played my first song.', ['patient', 'friendly']);
+  await seedReview('Amine Gharbi', 'Léa Mansour', 'Guitar', 11, 3, 'Nice person, but the session lacked structure.', []);
+  await seedReview('Rania Dridi', 'Léa Mansour', 'Piano', 4, 4, 'Good pace for a beginner.', ['flexible']);
+
+  await seedReview('Youssef Maatoug', 'Hedi Rekik', 'Networking', 12, 5, 'Excellent explanation of subnetting.', ['clear_explanations', 'well_prepared']);
+
+  await seedReview('Ines Bouazizi', 'Yasmine Jlassi', 'Cooking', 20, 5, 'Delicious and easy to follow.', ['friendly', 'practical']);
+  await seedReview('Léa Mansour', 'Yasmine Jlassi', 'Cooking', 8, 4, 'Lots of good tricks.', ['practical']);
+  await seedReview('Aya Belhaj', 'Yasmine Jlassi', 'Sewing', 3, 5, 'Taught me to sew a button and hem trousers.', ['patient', 'practical']);
+
+  await seedReview('Sarah Ben Ali', 'Slim Ayari', 'Angular', 13, 5, 'Made components and routing easy to understand.', ['clear_explanations', 'well_prepared']);
+  await seedReview('Salma Ferchichi', 'Slim Ayari', 'JavaScript', 7, 4, 'Helpful, a few more examples would be nice.', ['flexible']);
+
+  await seedReview('Mariem Zouari', 'Nour Hamdi', 'French', 5, 4, 'Clear and encouraging.', ['friendly']);
+
+  // A completed session that Sarah has NOT reviewed yet: it lets you test the review itself
+  await seedCompletedSession('Sarah Ben Ali', 'Karim Trabelsi', 'Python', 2);
+
+  // Recompute every user's totals from the reviews table (also repairs them if they drift)
+  const stats = await prisma.review.groupBy({
+    by: ['teacherId'],
+    _sum: { rating: true },
+    _count: { _all: true },
+  });
+  await prisma.user.updateMany({ data: { ratingSum: 0, ratingCount: 0 } });
+  for (const stat of stats) {
+    await prisma.user.update({
+      where: { id: stat.teacherId },
+      data: { ratingSum: stat._sum.rating ?? 0, ratingCount: stat._count._all },
+    });
+  }
   console.log(`Seeded ${skillByName.size} skills and ${users.length} users.`);
 }
 
