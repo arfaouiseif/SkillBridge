@@ -519,3 +519,42 @@ POST {{baseUrl}}/sessions/1/review
 Content-Type: application/json
 
 { "rating": 5 }
+
+### Top Linux teachers (expect Karim 4.1 first, then Hedi 3.9)
+GET {{baseUrl}}/recommendations/top-teachers?skill=6
+Authorization: Bearer {{login.response.body.token}}
+
+### Top cooking teachers (expect Yasmine 4.1 first, then Mariem 3.5 with no reviews)
+GET {{baseUrl}}/recommendations/top-teachers?skill=22
+Authorization: Bearer {{login.response.body.token}}
+
+### Top piano teachers (expect Léa 3.8, then Bilel 3.5)
+GET {{baseUrl}}/recommendations/top-teachers?skill=31
+Authorization: Bearer {{login.response.body.token}}
+
+### Limit (expect 1 result)
+GET {{baseUrl}}/recommendations/top-teachers?skill=6&limit=1
+Authorization: Bearer {{login.response.body.token}}
+
+### Missing skill (expect 400)
+GET {{baseUrl}}/recommendations/top-teachers
+Authorization: Bearer {{login.response.body.token}}
+
+### Unknown skill (expect 404)
+GET {{baseUrl}}/recommendations/top-teachers?skill=9999
+Authorization: Bearer {{login.response.body.token}}
+
+### Recommended for Sarah (expect Karim first with a score around 63 or 64, then Slim 62; matchScore 50 for both)
+GET {{baseUrl}}/recommendations/for-you
+Authorization: Bearer {{login.response.body.token}}
+
+### Invalid limit (expect 400)
+GET {{baseUrl}}/recommendations/for-you?limit=0
+Authorization: Bearer {{login.response.body.token}}
+
+### Matches still work as before (expect Karim 50 and Slim 50)
+GET {{baseUrl}}/matches
+Authorization: Bearer {{login.response.body.token}}
+
+### Without a token (expect 401)
+GET {{baseUrl}}/recommendations/for-you
