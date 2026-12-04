@@ -10,7 +10,7 @@ import { sessionsRouter } from './routes/sessions';
 import { conversationsRouter } from './routes/conversations';
 import { createServer } from 'http';
 import { initSocket } from './socket';
-
+import { recommendationsRouter } from './routes/recommendations';
 
 const app = express();
 const PORT = Number(process.env.PORT) || 3000;
@@ -24,6 +24,7 @@ app.use('/api/skills', skillsRouter);
 app.use('/api/matches', matchesRouter);
 app.use('/api/sessions', sessionsRouter);
 app.use('/api/conversations', conversationsRouter);
+app.use('/api/recommendations', recommendationsRouter);
 
 app.get('/api/health', (_req,res) =>{
     res.json({status: 'ok'});
