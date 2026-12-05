@@ -1,0 +1,24 @@
+.avail { margin-top: 48px; padding-top: 8px; border-top: 1px solid var(--filet); }
+.avail__title { font-size: 22px; margin-top: 28px; }
+.avail__hint { margin: 4px 0 16px; font-size: 13px; color: var(--ardoise); max-width: 60ch; }
+.avail__state { color: var(--ardoise); font-size: 14px; }
+
+.avail__days { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--filet); }
+.avail__day { display: grid; grid-template-columns: 110px 1fr; gap: 16px; padding: 14px 0; border-bottom: 1px solid var(--filet); }
+.avail__day-name { font-family: var(--font-title); font-weight: 600; padding-top: 6px; }
+
+.avail__windows { display: flex; flex-direction: column; align-items: flex-start; gap: 8px; }
+.avail__window { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+.avail__select { font: inherit; font-size: 14px; color: var(--encre); background: transparent; border: 0; border-bottom: 1px solid var(--encre); padding: 6px 0; }
+.avail__remove { background: none; border: 0; color: var(--corail); font-size: 20px; line-height: 1; cursor: pointer; }
+.avail__problem { flex-basis: 100%; font-size: 12px; color: #b3261e; }
+.avail__none { padding-top: 6px; font-size: 13px; color: var(--ardoise); }
+.avail__add { background: none; border: 0; padding: 0; font: 600 13px var(--font-body); color: var(--encre); border-bottom: 2px solid var(--corail); cursor: pointer; }
+
+.avail__actions { display: flex; align-items: center; gap: 20px; margin-top: 28px; }
+.avail__actions .btn:disabled { opacity: .5; cursor: default; }
+.avail__saved { color: var(--sarcelle); font-size: 14px; font-weight: 500; }
+
+@media (max-width: 600px) {
+  .avail__day { grid-template-columns: 1fr; gap: 6px; }
+}
