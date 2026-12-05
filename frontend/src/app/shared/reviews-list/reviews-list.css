@@ -1,0 +1,13 @@
+.reviews { margin-top: 56px; }
+.reviews__state { margin: 12px 0 0; font-size: 14px; color: var(--ardoise); }
+.reviews__list { list-style: none; margin: 12px 0 0; padding: 0; border-top: 1px solid var(--filet); }
+
+.review-item { padding: 18px 0; border-bottom: 1px solid var(--filet); }
+.review-item__comment { margin: 0 0 6px; font-family: var(--font-title); font-weight: 600; font-size: 18px; line-height: 1.35; max-width: 60ch; }
+.review-item__meta { margin: 0; font-size: 12px; color: var(--ardoise); }
+.review-item__stars { color: var(--ocre); font-weight: 600; }
+.review-item__tags { list-style: none; display: flex; flex-wrap: wrap; gap: 6px; margin: 10px 0 0; padding: 0; }
+.review-item__tags li { padding: 2px 8px; border: 1px solid var(--filet); border-radius: var(--radius); font-size: 12px; color: var(--ardoise); }
+
+.reviews__more { margin-top: 20px; background: none; border: 0; border-bottom: 2px solid var(--corail); padding: 0 0 2px; font: 600 13px var(--font-body); color: var(--encre); cursor: pointer; }
+.reviews__more:disabled { opacity: .5; cursor: default; }
