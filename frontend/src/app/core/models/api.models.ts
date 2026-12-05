@@ -23,8 +23,10 @@ export interface PublicUser {
   year?: number | null;
   city?: string | null;
   skills: UserSkill[];
+  averageRating: number | null;
+  reviewCount: number;
 }
-export interface User extends PublicUser { email: string; }
+export interface User extends  Omit<PublicUser, 'averageRating' | 'reviewCount'>{ email: string; }
 
 export interface AuthResponse { token: string; user: User; }
 export interface RegisterRequest { name: string; email: string; password: string; }
@@ -48,6 +50,7 @@ export interface Session {
   message?: string | null;
   meetingLink?: string | null;
   createdAt: string;
+  hasReview: boolean;
 }
 export interface CreateSessionRequest {
   teacherId: number;
@@ -100,3 +103,19 @@ export interface TypingEvent { conversationId: number; userId: number; isTyping:
 export interface PresenceEvent { userId: number; online: boolean; }
 
 export interface AvailabilityRequest { windows: AvailabilityWindow[]; }
+
+
+export type ReviewTag = 'clear_explanations' | 'patient' | 'well_prepared' | 'friendly' | 'flexible' | 'practical';
+
+export interface Review {
+  id: number;
+  sessionId: number;
+  rating: number;
+  comment: string | null;
+  tags: ReviewTag[];
+  createdAt: string;
+  learner: UserSummary;
+  skill: Skill;
+}
+export interface CreateReviewRequest { rating: number; comment?: string | null; tags?: ReviewTag[]; }
+export interface PaginatedReviews { items: Review[]; page: number; pageSize: number; total: number; }

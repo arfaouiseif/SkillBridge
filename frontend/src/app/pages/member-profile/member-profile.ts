@@ -7,11 +7,13 @@ import { PublicUser } from '../../core/models/api.models';
 import { Users } from '../../core/users';
 import { Auth } from '../../core/auth';
 import { Chat } from '../../core/chat';
+import { Rating } from '../../shared/rating/rating';
+import { ReviewsList } from '../../shared/reviews-list/reviews-list';
 
 type LoadState = 'loading' | 'ready' | 'notfound' | 'error';
 
 @Component({
-  imports: [RouterLink],
+  imports: [RouterLink ,Rating , ReviewsList],
   selector: 'app-member-profile',
   styleUrl: './member-profile.css',
   templateUrl: './member-profile.html',

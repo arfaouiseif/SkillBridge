@@ -7,9 +7,9 @@ import { ApiError, Match, Skill, UpdateProfileRequest, User, UserSkill } from '.
 import { SkillEditor } from '../../shared/skill-editor/skill-editor';
 import { RouterLink } from '@angular/router';
 import { AvailabilityEditor } from '../../shared/availability-editor/availability-editor';
-
+import { Rating } from '../../shared/rating/rating';
 @Component({
-  imports: [ReactiveFormsModule, RouterLink , SkillEditor, AvailabilityEditor],
+  imports: [ReactiveFormsModule, RouterLink , SkillEditor, AvailabilityEditor, Rating],
   selector: 'app-my-profile',
   styleUrl: './my-profile.css',
   templateUrl: './my-profile.html',

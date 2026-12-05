@@ -78,6 +78,7 @@
           <span class="explorer__name">{{ row.name }}</span>
           <span class="explorer__teaches">{{ row.teaches }}</span>
           <span class="explorer__learns">{{ row.learns ? 'cherche ' + row.learns : '' }}</span>
+                    <app-rating class="explorer__rating" [value]="row.rating" [count]="row.reviews" [compact]="true" />
           <a class="link explorer__see" [routerLink]="['/membres', row.id]">Voir</a>
         </li>
       }

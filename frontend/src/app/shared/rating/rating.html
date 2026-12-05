@@ -1,0 +1,12 @@
+@if (text(); as t) {
+  <span class="rating">
+    <span class="rating__star" aria-hidden="true">★</span>
+    <strong>{{ t }}</strong>
+    @if (!compact()) {
+      <span class="rating__count">({{ count() }} {{ count() > 1 ? 'avis' : 'avis' }})</span>
+    }
+    <span class="rating__sr">Note {{ t }} sur 5, {{ count() }} avis</span>
+  </span>
+} @else {
+  <span class="rating rating--none">{{ compact() ? '—' : 'Pas encore d’avis' }}</span>
+}

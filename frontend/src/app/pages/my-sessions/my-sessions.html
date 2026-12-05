@@ -67,12 +67,27 @@
                 <button type="button" class="btn btn-secondary session__btn" [disabled]="busyId() === r.session.id"
                   (click)="change(r, 'completed')">Marquer comme terminée</button>
               }
+                            @if (r.canReview) {
+                <button type="button" class="btn btn-primary session__btn" (click)="reviewingId.set(r.session.id)">Laisser un avis</button>
+              }
+              @if (r.reviewed) {
+                <span class="session__reviewed">Avis laissé</span>
+              }
               @if (r.canCancel) {
                 <button type="button" class="session__cancel" [disabled]="busyId() === r.session.id"
                   (click)="change(r, 'cancelled')">Annuler</button>
               }
             </div>
           </div>
+                    @if (reviewingId() === r.session.id) {
+            <app-review-form
+              class="session__review"
+              [sessionId]="r.session.id"
+              [teacherName]="r.other.name"
+              (submitted)="onReviewed(r.session.id)"
+              (cancelled)="reviewingId.set(null)"
+            />
+          }
         </li>
       }
     </ul>

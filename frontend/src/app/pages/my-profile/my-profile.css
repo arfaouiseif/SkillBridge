@@ -35,3 +35,4 @@
   .profile__matches { position: static; padding-left: 0; border-left: 0; }
   .profile__grid { grid-template-columns: 1fr; gap: 0; }
 }
+.match__who { display: flex; align-items: baseline; gap: 10px; }

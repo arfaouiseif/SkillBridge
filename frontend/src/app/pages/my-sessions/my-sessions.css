@@ -63,3 +63,5 @@
   .session__side { align-items: flex-start; }
   .session__actions { justify-content: flex-start; }
 }
+.session__review { grid-column: 1 / -1; }
+.session__reviewed { font-size: 13px; font-weight: 500; color: var(--sarcelle); }

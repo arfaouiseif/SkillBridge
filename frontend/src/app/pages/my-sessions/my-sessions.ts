@@ -8,12 +8,13 @@ import { STATUS_LABELS } from '../../core/labels';
 import { ApiError, Session } from '../../core/models/api.models';
 import { Sessions } from '../../core/sessions';
 import { formatSessionTime } from '../../core/time';
+import { ReviewForm } from '../../shared/review-form/review-form';
 
 type Tab = 'upcoming' | 'past';
 type NewStatus = 'accepted' | 'declined' | 'cancelled' | 'completed';
 
 @Component({
-  imports: [RouterLink],
+  imports: [RouterLink, ReviewForm],
   selector: 'app-my-sessions',
   styleUrl: './my-sessions.css',
   templateUrl: './my-sessions.html',
@@ -33,6 +34,7 @@ export class MySessions {
   protected readonly sessions = signal<Session[]>([]);
   protected readonly busyId = signal<number | null>(null);
   private readonly nowMs = signal(Date.now());
+  protected readonly reviewingId = signal<number | null>(null);
 
   protected readonly rows = computed(() => {
     const me = this.auth.user()?.id;
@@ -50,6 +52,8 @@ export class MySessions {
         canAnswer: iAmTeacher && session.status === 'pending' && !started,
         canCancel: (session.status === 'pending' || session.status === 'accepted') && !started,
         canComplete: session.status === 'accepted' && ended,
+        canReview: !iAmTeacher && session.status ==='completed' && !session.hasReview,
+        reviewed: !iAmTeacher && session.status ==='completed' && session.hasReview,
       };
     });
   });
@@ -86,9 +90,18 @@ export class MySessions {
   protected setTab(tab: Tab) {
     if (tab !== this.tab()) {
       this.sessions.set([]);
+      this.reviewingId.set(null);
       this.tab.set(tab);
     }
   }
+  protected onReviewed(sessionId: number) {
+  this.sessions.update((list) =>
+    list.map((s) =>
+      s.id === sessionId ? { ...s, hasReview: true } : s
+    )
+  );
+  this.reviewingId.set(null);
+}
 
   protected change(row: { session: Session; other: { name: string } }, status: NewStatus) {
     if (status === 'declined' && !confirm(`Refuser la demande de ${row.other.name} ?`)) return;

@@ -6,11 +6,12 @@ import { CATEGORY_LABELS, LEVEL_LABELS } from '../../core/labels';
 import { PaginatedUsers, Skill, SkillCategory } from '../../core/models/api.models';
 import { Skills } from '../../core/skills';
 import { Users } from '../../core/users';
+import { Rating } from "../../shared/rating/rating";
 
 const PAGE_SIZE = 10;
 
 @Component({
-  imports: [RouterLink],
+  imports: [RouterLink,Rating ],
   selector: 'app-explorer',
   styleUrl: './explorer.css',
   templateUrl: './explorer.html',
@@ -63,6 +64,8 @@ export class Explorer {
         name: u.name,
         teaches: shown?.skill ? `${shown.skill.name} · ${LEVEL_LABELS[shown.level]}` : null,
         learns: learn?.skill?.name ?? null,
+        rating: u.averageRating,
+        reviews : u.reviewCount,
       };
     }),
   );

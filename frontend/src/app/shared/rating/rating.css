@@ -1,0 +1,6 @@
+.rating { display: inline-flex; align-items: baseline; gap: 4px; font-size: 14px; white-space: nowrap; }
+.rating__star { color: var(--ocre); }
+.rating strong { font-weight: 600; }
+.rating__count { color: var(--ardoise); font-size: 13px; }
+.rating--none { color: var(--ardoise); font-size: 13px; }
+.rating__sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }

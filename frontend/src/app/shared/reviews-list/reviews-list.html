@@ -1,0 +1,40 @@
+<section class="reviews">
+  <span class="eyebrow">Avis des apprenants</span>
+
+  @if (error()) {
+    <p class="form-error" role="alert">{{ error() }}</p>
+  }
+
+  @if (loading()) {
+    <p class="reviews__state">Chargement…</p>
+  } @else if (items().length === 0 && !error()) {
+    <p class="reviews__state">Pas encore d'avis pour ce membre.</p>
+  } @else {
+    <ul class="reviews__list">
+      @for (r of items(); track r.id) {
+        <li class="review-item">
+          @if (r.comment) {
+            <p class="review-item__comment">« {{ r.comment }} »</p>
+          }
+          <p class="review-item__meta">
+            {{ r.learner.name }} · {{ r.skill.name }} ·
+            <span class="review-item__stars" [attr.aria-label]="r.rating + ' sur 5'">★ {{ r.rating }}</span>
+          </p>
+          @if (r.tags.length) {
+            <ul class="review-item__tags">
+              @for (tag of r.tags; track tag) {
+                <li>{{ tagLabels[tag] }}</li>
+              }
+            </ul>
+          }
+        </li>
+      }
+    </ul>
+
+    @if (hasMore()) {
+      <button type="button" class="reviews__more" [disabled]="loadingMore()" (click)="loadMore()">
+        {{ loadingMore() ? 'Chargement…' : 'Plus d’avis' }}
+      </button>
+    }
+  }
+</section>
