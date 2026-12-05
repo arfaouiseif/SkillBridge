@@ -45,3 +45,4 @@
   .book__side { padding-left: 0; border-left: 0; border-top: 1px solid var(--filet); padding-top: 24px; }
   .book__title { font-size: 30px; }
 }
+.book__side app-rating { display: block; margin-top: 6px; }

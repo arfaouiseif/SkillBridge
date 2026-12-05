@@ -10,12 +10,13 @@ import { ApiError, PublicUser, Session, TeacherAvailability } from '../../core/m
 import { Sessions } from '../../core/sessions';
 import { BusyRange, DURATIONS, Slot, buildSlots, tunisDay } from '../../core/time';
 import { Users } from '../../core/users';
+import { Rating } from '../../shared/rating/rating';
 
 type LoadState = 'loading' | 'ready' | 'notfound' | 'error';
 const MAX_WEEKS = 8; // the API returns busy slots for the next 60 days
 
 @Component({
-  imports: [RouterLink],
+  imports: [RouterLink, Rating],
   selector: 'app-book-session',
   styleUrl: './book-session.css',
   templateUrl: './book-session.html',

@@ -28,3 +28,4 @@
   .member__name { font-size: 38px; }
   .member__skills { grid-template-columns: 1fr; gap: 32px; }
 }
+.member__rating { margin: 0 0 16px; }

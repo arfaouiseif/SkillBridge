@@ -84,8 +84,11 @@
         @for (m of matches(); track m.user.id) {
           <li class="match">
             <div class="match__head">
-              <a class="match__name" [routerLink]="['/membres', m.user.id]">{{ m.user.name }}</a>
-              <span class="match__score">{{ m.score }} %</span>
+              <div class="match__who">
+                <a class="match__name" [routerLink]="['/membres', m.user.id]">{{ m.user.name }}</a>
+                <app-rating [value]="m.user.averageRating" [count]="m.user.reviewCount" [compact]="true" />
+              </div>      
+                <span class="match__score">{{ m.score }} %</span>
             </div>
             <div class="match__bar"><span [style.width.%]="m.score"></span></div>
             @if (m.theyTeachMe.length) {

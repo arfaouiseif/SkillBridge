@@ -33,7 +33,7 @@
 .explorer__pager .btn:disabled { opacity: .4; cursor: default; }
 
 @media (max-width: 700px) {
-  .explorer__row { grid-template-columns: 1fr auto; }
+  .explorer__row { grid-template-columns: 1.2fr 1.6fr 1.4fr auto auto; }
   .explorer__teaches, .explorer__learns { grid-column: 1; text-align: left; }
 }
 
@@ -82,3 +82,4 @@
   cursor: pointer;
 }
 .explorer__chip span { margin-left: 6px; color: var(--corail); }
+  .explorer__teaches, .explorer__learns, .explorer__rating { grid-column: 1; text-align: left; }
