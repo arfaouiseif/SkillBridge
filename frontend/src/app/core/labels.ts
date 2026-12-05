@@ -1,4 +1,4 @@
-import { SkillCategory, SkillLevel, SkillMode , SessionStatus } from './models/api.models';
+import { SkillCategory, SkillLevel, SkillMode , SessionStatus, ReviewTag } from './models/api.models';
 
 export const LEVEL_LABELS: Record<SkillLevel, string> = {
   beginner: 'débutant',
@@ -30,4 +30,13 @@ export const STATUS_LABELS: Record<SessionStatus, string> = {
   declined: 'Refusée',
   completed: 'Terminée',
   cancelled: 'Annulée',
+};
+
+export const TAG_LABELS: Record<ReviewTag, string> = {
+  clear_explanations: 'Explications claires',
+  patient: 'Patience',
+  well_prepared: 'Session bien préparée',
+  friendly: 'Convivialité',
+  flexible: 'Flexibilité',
+  practical: 'Exemples concrets',
 };
