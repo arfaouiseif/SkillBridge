@@ -1,0 +1,62 @@
+<section class="avail">
+  <h2 class="avail__title">Mes disponibilités</h2>
+  <p class="avail__hint">
+    Les plages de la semaine pendant lesquelles tu peux enseigner. Les apprenants réservent à
+    l'heure pile ou à la demi-heure, à l'intérieur de ces plages. Horaires de Tunisie (UTC+1).
+  </p>
+
+  @if (loadError()) {
+    <p class="form-error" role="alert">{{ loadError() }}</p>
+  } @else if (loading()) {
+    <p class="avail__state">Chargement…</p>
+  } @else {
+    <ul class="avail__days">
+      @for (day of view(); track day.n) {
+        <li class="avail__day">
+          <span class="avail__day-name">{{ day.label }}</span>
+
+          <div class="avail__windows">
+            @for (r of day.rows; track r.id) {
+              <div class="avail__window">
+                <select class="avail__select" [attr.aria-label]="'Début, ' + day.label"
+                  (change)="change(r.id, 'startTime', $any($event.target).value)">
+                  @for (t of startOptions(r.startTime); track t) {
+                    <option [value]="t" [selected]="t === r.startTime">{{ t }}</option>
+                  }
+                </select>
+                <span aria-hidden="true">–</span>
+                <select class="avail__select" [attr.aria-label]="'Fin, ' + day.label"
+                  (change)="change(r.id, 'endTime', $any($event.target).value)">
+                  @for (t of endOptions(r.endTime); track t) {
+                    <option [value]="t" [selected]="t === r.endTime">{{ t }}</option>
+                  }
+                </select>
+                <button type="button" class="avail__remove" [attr.aria-label]="'Retirer cette plage, ' + day.label"
+                  (click)="remove(r.id)">×</button>
+                @if (problems().get(r.id); as problem) {
+                  <span class="avail__problem" role="alert">{{ problem }}</span>
+                }
+              </div>
+            } @empty {
+              <span class="avail__none">Indisponible</span>
+            }
+            <button type="button" class="avail__add" (click)="add(day.n)">+ Ajouter une plage</button>
+          </div>
+        </li>
+      }
+    </ul>
+
+    @if (error()) {
+      <p class="form-error" role="alert">{{ error() }}</p>
+    }
+
+    <div class="avail__actions">
+      <button type="button" class="btn btn-primary" [disabled]="!valid() || saving()" (click)="save()">
+        {{ saving() ? 'Enregistrement…' : 'Enregistrer mes disponibilités' }}
+      </button>
+      @if (saved()) {
+        <span class="avail__saved" role="status">Disponibilités enregistrées.</span>
+      }
+    </div>
+  }
+</section>
