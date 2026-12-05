@@ -1,0 +1,53 @@
+<form class="review" (submit)="$event.preventDefault(); submit()">
+  <h3 class="review__title">Ton avis sur la session avec {{ teacherName() }}</h3>
+
+  <div class="review__stars" role="radiogroup" aria-label="Note sur 5">
+    @for (n of stars; track n) {
+      <button
+        type="button"
+        role="radio"
+        class="review__star"
+        [class.is-on]="n <= rating()"
+        [attr.aria-checked]="n === rating()"
+        [attr.aria-label]="n + ' sur 5'"
+        (click)="rating.set(n)"
+      >★</button>
+    }
+  </div>
+
+  <label class="review__label" for="review-comment">Un commentaire (facultatif)</label>
+  <textarea
+    id="review-comment"
+    class="review__comment"
+    rows="3"
+    maxlength="500"
+    [value]="comment()"
+    (input)="comment.set($any($event.target).value)"
+  ></textarea>
+  <span class="review__count">{{ comment().length }} / 500</span>
+
+  <span class="review__label">Ce qui t'a plu (4 au maximum)</span>
+  <div class="review__tags">
+    @for (tag of tags; track tag) {
+      <button
+        type="button"
+        class="review__tag"
+        [class.is-on]="isSelected(tag)"
+        [attr.aria-pressed]="isSelected(tag)"
+        [disabled]="tagDisabled(tag)"
+        (click)="toggleTag(tag)"
+      >{{ tagLabels[tag] }}</button>
+    }
+  </div>
+
+  @if (error()) {
+    <p class="form-error" role="alert">{{ error() }}</p>
+  }
+
+  <div class="review__actions">
+    <button type="submit" class="btn btn-primary" [disabled]="sending()">
+      {{ sending() ? 'Envoi…' : 'Envoyer mon avis' }}
+    </button>
+    <button type="button" class="review__cancel" (click)="cancelled.emit()">Annuler</button>
+  </div>
+</form>
