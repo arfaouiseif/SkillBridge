@@ -98,3 +98,5 @@ export interface ConversationSummary {
 export interface ReadEvent { conversationId: number; readerId: number; readAt: string; }
 export interface TypingEvent { conversationId: number; userId: number; isTyping: boolean; }
 export interface PresenceEvent { userId: number; online: boolean; }
+
+export interface AvailabilityRequest { windows: AvailabilityWindow[]; }
