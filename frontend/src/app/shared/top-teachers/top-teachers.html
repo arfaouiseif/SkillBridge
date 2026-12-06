@@ -1,0 +1,25 @@
+<section class="top">
+  <span class="eyebrow">Les mieux notés en {{ skill().name }}</span>
+  <p class="top__hint">
+    Classement pondéré : un seul avis 5 étoiles ne passe pas devant plusieurs bons avis.
+  </p>
+
+  @if (error()) {
+    <p class="form-error" role="alert">{{ error() }}</p>
+  } @else if (loading()) {
+    <p class="top__state">Chargement…</p>
+  } @else if (rows().length === 0) {
+    <p class="top__state">Personne n'enseigne cette compétence pour l'instant.</p>
+  } @else {
+    <ol class="top__list">
+      @for (r of rows(); track r.user.id) {
+        <li class="top__row">
+          <span class="top__rank">{{ r.rank }}</span>
+          <a class="top__name" [routerLink]="['/membres', r.user.id]">{{ r.user.name }}</a>
+          <span class="top__level">{{ r.level }}</span>
+          <app-rating [value]="r.user.averageRating" [count]="r.user.reviewCount" />
+        </li>
+      }
+    </ol>
+  }
+</section>

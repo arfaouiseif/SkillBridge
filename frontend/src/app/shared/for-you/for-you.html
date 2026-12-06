@@ -1,0 +1,32 @@
+<section class="foryou">
+  <span class="eyebrow">Recommandé pour toi</span>
+  <p class="foryou__hint">Un mélange de correspondance, d'avis et de disponibilité.</p>
+
+  @if (error()) {
+    <p class="form-error" role="alert">{{ error() }}</p>
+  } @else if (loading()) {
+    <p class="foryou__state">Chargement…</p>
+  } @else if (rows().length === 0) {
+    <p class="foryou__state">
+      Aucune recommandation pour l'instant. Ajoute ce que tu enseignes et ce que tu cherches dans
+      <a class="link" routerLink="/mon-profil">Mon profil</a>.
+    </p>
+  } @else {
+    <ul class="foryou__list">
+      @for (r of rows(); track r.user.id) {
+        <li class="foryou__row">
+          <div>
+            <div class="foryou__who">
+              <a class="foryou__name" [routerLink]="['/membres', r.user.id]">{{ r.user.name }}</a>
+              <app-rating [value]="r.user.averageRating" [count]="r.user.reviewCount" [compact]="true" />
+            </div>
+            @if (r.teaches) {
+              <p class="foryou__teaches">Enseigne {{ r.teaches }}</p>
+            }
+          </div>
+          <span class="foryou__score" title="60 % correspondance, 30 % avis, 10 % disponibilité">{{ r.score }} %</span>
+        </li>
+      }
+    </ul>
+  }
+</section>
