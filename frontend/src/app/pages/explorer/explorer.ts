@@ -7,11 +7,13 @@ import { PaginatedUsers, Skill, SkillCategory } from '../../core/models/api.mode
 import { Skills } from '../../core/skills';
 import { Users } from '../../core/users';
 import { Rating } from "../../shared/rating/rating";
+import { ForYou } from '../../shared/for-you/for-you';
+import { TopTeachers } from '../../shared/top-teachers/top-teachers';
 
 const PAGE_SIZE = 10;
 
 @Component({
-  imports: [RouterLink,Rating ],
+  imports: [RouterLink,Rating, ForYou, TopTeachers ],
   selector: 'app-explorer',
   styleUrl: './explorer.css',
   templateUrl: './explorer.html',
@@ -43,6 +45,11 @@ export class Explorer {
   protected readonly loading = signal(true);
   protected readonly error = signal<string | null>(null);
   protected readonly result = signal<PaginatedUsers | null>(null);
+
+  protected readonly showForYou = computed(
+  () =>
+    !this.selectedSkill() && !this.nameFilter() && this.category() === null && this.page() === 1,
+  );
 
   protected readonly totalPages = computed(() => {
     const r = this.result();
