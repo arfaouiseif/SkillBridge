@@ -64,6 +64,12 @@
       </button>
     }
   </div>
+  
+    @if (selectedSkill(); as skill) {
+    <app-top-teachers [skill]="skill" />
+  } @else if (showForYou()) {
+    <app-for-you />
+  }
 
   @if (error()) {
     <p class="form-error" role="alert">{{ error() }}</p>

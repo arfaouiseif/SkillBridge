@@ -119,3 +119,7 @@ export interface Review {
 }
 export interface CreateReviewRequest { rating: number; comment?: string | null; tags?: ReviewTag[]; }
 export interface PaginatedReviews { items: Review[]; page: number; pageSize: number; total: number; }
+
+
+export interface TopTeacher { user: PublicUser; score: number; }
+export interface RecommendedUser { user: PublicUser; score: number; matchScore: number; }
