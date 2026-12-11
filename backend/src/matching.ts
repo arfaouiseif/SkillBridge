@@ -1,4 +1,4 @@
-import { Skill } from '@prisma/client';
+import { SkillCategory } from '@prisma/client';
 import { prisma } from './prisma';
 import { UserWithSkills, userInclude } from './user';
 
@@ -15,10 +15,21 @@ export function computeScore(
   return Math.round(((learnSide + teachSide) / 2) * 100);
 }
 
+export interface SkillSummary {
+  id: number;
+  name: string;
+  category: SkillCategory;
+}
+
+// Only the fields of the `Skill` format from openapi.yaml
+function toSkillSummary(skill: SkillSummary): SkillSummary {
+  return { id: skill.id, name: skill.name, category: skill.category };
+}
+
 export interface MatchResult {
   candidate: UserWithSkills;
-  theyTeachMe: Skill[];
-  iTeachThem: Skill[];
+  theyTeachMe: SkillSummary[];
+  iTeachThem: SkillSummary[];
   score: number;
 }
 
@@ -45,10 +56,10 @@ export async function findMatches(userId: number): Promise<MatchResult[]> {
   return candidates.map((candidate) => {
     const theyTeachMe = candidate.skills
       .filter((s) => s.type === 'teach' && myLearn.has(s.skillId))
-      .map((s) => s.skill);
+      .map((s) => toSkillSummary(s.skill));
     const iTeachThem = candidate.skills
       .filter((s) => s.type === 'learn' && myTeach.has(s.skillId))
-      .map((s) => s.skill);
+      .map((s) => toSkillSummary(s.skill));
 
     return {
       candidate,

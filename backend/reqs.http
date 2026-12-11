@@ -558,3 +558,122 @@ Authorization: Bearer {{login.response.body.token}}
 
 ### Without a token (expect 401)
 GET {{baseUrl}}/recommendations/for-you
+
+
+### Create a skill (expect 201, name "Node.js", category tech)
+# @name nodeSkill
+POST {{baseUrl}}/skills
+Authorization: Bearer {{login.response.body.token}}
+Content-Type: application/json
+
+{ "name": "Node.js", "category": "tech" }
+
+### Same skill, other case and spaces (expect 200 and the SAME id)
+POST {{baseUrl}}/skills
+Authorization: Bearer {{login.response.body.token}}
+Content-Type: application/json
+
+{ "name": "  node.JS ", "category": "tech" }
+
+### A seed skill with an accent and a wrong category (expect 200, Python, category tech)
+POST {{baseUrl}}/skills
+Authorization: Bearer {{login.response.body.token}}
+Content-Type: application/json
+
+{ "name": "Pythön", "category": "design" }
+
+### Symbols (expect 201)
+POST {{baseUrl}}/skills
+Authorization: Bearer {{login.response.body.token}}
+Content-Type: application/json
+
+{ "name": "C++", "category": "tech" }
+
+### Spaces collapsed, accents kept (expect 201, name "Écriture créative")
+POST {{baseUrl}}/skills
+Authorization: Bearer {{login.response.body.token}}
+Content-Type: application/json
+
+{ "name": "  Écriture    créative ", "category": "academic" }
+
+### Search without accents (expect "Écriture créative")
+GET {{baseUrl}}/skills?q=ecriture
+
+### Search for symbols (expect C++)
+GET {{baseUrl}}/skills?q=c%2B%2B
+
+### Search ignoring case (expect Python)
+GET {{baseUrl}}/skills?q=PYTH
+
+### Limit (expect exactly 5 skills, only id, name and category)
+GET {{baseUrl}}/skills?limit=5
+
+### Invalid limit (expect 400)
+GET {{baseUrl}}/skills?limit=0
+
+### Limit too high (expect 400)
+GET {{baseUrl}}/skills?limit=500
+
+### Too short (expect 400 with details on "name")
+POST {{baseUrl}}/skills
+Authorization: Bearer {{login.response.body.token}}
+Content-Type: application/json
+
+{ "name": "A", "category": "tech" }
+
+### Forbidden characters (expect 400)
+POST {{baseUrl}}/skills
+Authorization: Bearer {{login.response.body.token}}
+Content-Type: application/json
+
+{ "name": "<script>alert(1)</script>", "category": "tech" }
+
+### Only symbols (expect 400)
+POST {{baseUrl}}/skills
+Authorization: Bearer {{login.response.body.token}}
+Content-Type: application/json
+
+{ "name": "+++", "category": "tech" }
+
+### Too long (expect 400)
+POST {{baseUrl}}/skills
+Authorization: Bearer {{login.response.body.token}}
+Content-Type: application/json
+
+{ "name": "This skill name is much longer than forty characters", "category": "tech" }
+
+### Unknown category (expect 400)
+POST {{baseUrl}}/skills
+Authorization: Bearer {{login.response.body.token}}
+Content-Type: application/json
+
+{ "name": "Origami", "category": "crafts" }
+
+### Blocked word (expect 400)
+POST {{baseUrl}}/skills
+Authorization: Bearer {{login.response.body.token}}
+Content-Type: application/json
+
+{ "name": "Casino tricks", "category": "daily_life" }
+
+### Without a token (expect 401)
+POST {{baseUrl}}/skills
+Content-Type: application/json
+
+{ "name": "Origami", "category": "daily_life" }
+
+### Matches only expose id, name and category in theyTeachMe and iTeachThem (the extra fields must NOT appear)
+GET {{baseUrl}}/matches
+Authorization: Bearer {{login.response.body.token}}
+
+### Use the new skill in my profile (expect 200 with Node.js in the list; run npm run seed afterwards to restore Sarah)
+PUT {{baseUrl}}/users/me
+Authorization: Bearer {{login.response.body.token}}
+Content-Type: application/json
+
+{
+  "name": "Sarah Ben Ali",
+  "skills": [
+    { "skillId": {{nodeSkill.response.body.id}}, "type": "teach", "level": "beginner", "mode": "online" }
+  ]
+}
