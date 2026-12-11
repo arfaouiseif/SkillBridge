@@ -73,13 +73,21 @@ model User {
   reviewsReceived Review[] @relation("ReviewsReceived")
   reviewsWritten  Review[] @relation("ReviewsWritten")
 
+  createdSkills Skill[] @relation("SkillsCreated")
+
   @@map("users")
 }
 
 model Skill {
   id       Int           @id @default(autoincrement())
   name     String        @unique
+  normalizedName String  @unique @map("normalized_name")
   category SkillCategory
+
+  createdById    Int?          @map("created_by_id") // null for the seed skills
+  createdAt     DateTime    @default(now())   @map("created_at")
+
+  createdBy User?       @relation("SkillsCreated", fields: [createdById], references: [id], onDelete: SetNull)
   users    UserSkill[]
   sessions Session[]
 

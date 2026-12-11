@@ -127,9 +127,13 @@ paths:
             $ref: '#/components/schemas/SkillCategory'
         - name: q
           in: query
-          description: Text search on the skill name
+          description: Text search on the skill name, ignoring case and accents 
           schema:
             type: string
+        - name: limit
+          in: query
+          description: Max number of skills returned (sorted by (name)
+          schema: {type: integer, minimum: 1, maximum: 200, default: 100}
       responses:
         '200':
           description: List of skills
@@ -139,7 +143,54 @@ paths:
                 type: array
                 items:
                   $ref: '#/components/schemas/Skill'
+    post:
+      tags: [Skills]
+      summary: Add a custom skill to the catalogue
+      description: |
+        Lets a signed-in member add a skill that is not in the catalogue yet. The returned
+        skill can be used immediately, for example in `PUT /users/me`.
 
+        Name rules: spaces are trimmed and collapsed, 2 to 40 characters, letters, digits and
+        the symbols `+ # . - ' /` only (so "C++", "Node.js" and "Photoshop" work).
+
+        Duplicates are detected on a normalised name (lower case, without accents, trimmed):
+        "python", "Python" and "Pythön" are the same skill. If an equivalent skill already
+        exists it is returned as it is, with its own category, and the status is 200.
+        Otherwise the skill is created and the status is 201.
+
+        Limits: at most 10 creations per member in any 24 hours (429 beyond that), and names
+        containing a blocked word are refused. The creator and the creation date are stored.
+      security:
+        - bearerAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CreateSkillRequest'
+      responses:
+        '200':
+          description: An equivalent skill already existed
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Skill'
+        '201':
+          description: Skill created
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Skill'
+        '400':
+          $ref: '#/components/responses/ValidationError'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '429':
+          description: Too many skills created in the last 24 hours
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
   /users:
     get:
       tags: [Users]
@@ -1333,6 +1384,18 @@ components:
           type: integer
           minimum: 0
           maximum: 100      
+
+    CreateSkillRequest:
+      type: object
+      required: [name, category]
+      properties:
+        name:
+          type: string
+          minLength: 2
+          maxLength: 40
+          example: Node.js
+        category:
+          $ref: '#/components/schemas/SkillCategory'          
     Error:
       type: object
       required: [message]

@@ -1,5 +1,6 @@
 import { PrismaClient, SkillCategory, SkillLevel, SkillMode, ReviewTag } from '@prisma/client';
 import bcrypt from 'bcryptjs';
+import { normalizeSkillName } from '../src/skills';
 
 const prisma = new PrismaClient();
 
@@ -159,8 +160,8 @@ async function main() {
     for (const name of names) {
       const skill = await prisma.skill.upsert({
         where: { name },
-        update: { category },
-        create: { name, category },
+        update: { category, normalizedName: normalizeSkillName(name) },
+        create: { name, category, normalizedName: normalizeSkillName(name) },
       });
       skillByName.set(name, { id: skill.id, category: skill.category });
     }
