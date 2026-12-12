@@ -43,3 +43,45 @@ h1, h2, h3 { font-family: var(--font-title); font-weight: 600; margin: 0; }
 .form-submit { width: 100%; margin-top: 32px; }
 .form-submit:disabled { opacity: .6; cursor: default; }
 .form-switch { margin-top: 24px; font-size: 13px; color: var(--ardoise); }
+
+
+/* ---------- Interaction states ---------- */
+:root {
+  --encre-hover: #1c3a7a;
+  --encre-active: #0c1d44;
+}
+
+/* Keyboard focus: a clear ring on every interactive element */
+:focus-visible { outline: 2px solid var(--encre); outline-offset: 3px; }
+.field:focus-visible,
+.composer__input:focus-visible { outline: none; box-shadow: 0 2px 0 var(--corail); }
+
+/* Buttons */
+.btn { transition: background-color .15s ease, color .15s ease, border-color .15s ease, transform .08s ease; }
+.btn:active:not(:disabled) { transform: translateY(1px); }
+.btn:disabled { cursor: not-allowed; }
+.btn-primary:hover:not(:disabled) { background: var(--encre-hover); border-color: var(--encre-hover); }
+.btn-primary:active:not(:disabled) { background: var(--encre-active); border-color: var(--encre-active); }
+.btn-secondary:hover:not(:disabled) { background: var(--encre); color: var(--papier); }
+.btn-secondary:active:not(:disabled) { background: var(--encre-active); border-color: var(--encre-active); color: var(--papier); }
+
+/* Links */
+.link { transition: box-shadow .15s ease; }
+.link:hover { box-shadow: 0 1px 0 var(--corail); }
+
+/* Component elements. The `button` / `a` prefix raises specificity so these
+   rules win over the component styles, which load after this file. */
+button:is(.explorer__tab, .sessions__tab):hover:not(.is-active) { color: var(--encre); }
+button:is(.reviews__more, .thread__older, .avail__add, .member__message, .composer__send):hover:not(:disabled) { box-shadow: 0 1px 0 var(--corail); }
+button.explorer__chip:hover { background: var(--encre); color: var(--papier); }
+button.book__arrow:hover:not(:disabled) { background: var(--encre); color: var(--papier); }
+button.review__tag:hover:not(:disabled):not(.is-on) { background: var(--filet); }
+button.review__star:hover { color: var(--ocre); }
+a.conv:hover { background: rgba(18, 41, 90, .04); }
+.navbar__links a:not(.is-active):hover { border-bottom-color: var(--ardoise); }
+select:is(.book__select, .editor__select, .avail__select):hover { border-bottom-color: var(--corail); }
+
+@media (prefers-reduced-motion: reduce) {
+  .btn, .link { transition: none; }
+  .btn:active:not(:disabled) { transform: none; }
+}
