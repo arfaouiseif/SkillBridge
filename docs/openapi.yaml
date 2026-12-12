@@ -841,7 +841,91 @@ paths:
           $ref: '#/components/responses/ValidationError'
         '401':
           $ref: '#/components/responses/Unauthorized'                            
+  /users/me/avatar:
+    put:
+      tags: [Users]
+      summary: Set or replace my profile picture
+      description: |
+        Send one image in the `avatar` field of a `multipart/form-data` request.
+        JPEG, PNG and WebP are accepted, up to 2 MB. The server checks that the file is a real
+        image, crops it to a square, resizes it to 256 x 256 pixels, removes its metadata (such as
+        the GPS position) and stores it as WebP.
 
+        A member without a picture has `avatarUrl: null`: the frontend then shows an avatar of its own.
+      security:
+        - bearerAuth: []
+      requestBody:
+        required: true
+        content:
+          multipart/form-data:
+            schema:
+              type: object
+              required: [avatar]
+              properties:
+                avatar:
+                  type: string
+                  format: binary
+      responses:
+        '200':
+          description: Picture saved
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AvatarResponse'
+        '400':
+          description: No image sent, not a valid image, or a format that is not accepted
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '413':
+          description: The image is larger than 2 MB
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+    delete:
+      tags: [Users]
+      summary: Remove my profile picture
+      description: Does nothing, and still answers 204, if there is no picture.
+      security:
+        - bearerAuth: []
+      responses:
+        '204':
+          description: Picture removed
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+
+  /users/{id}/avatar:
+    get:
+      tags: [Users]
+      summary: Profile picture of a member
+      description: |
+        Public (no token), because an `<img>` tag cannot send one. The picture is a 256 x 256 WebP.
+        The `avatarUrl` given in the user objects contains a version number that changes with the
+        picture, so browsers can cache it for a long time.
+      security: []
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema: { type: integer }
+      responses:
+        '200':
+          description: The picture
+          content:
+            image/webp:
+              schema:
+                type: string
+                format: binary
+        '404':
+          description: This member has no picture
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
 components:
   securitySchemes:
     bearerAuth:
@@ -918,7 +1002,7 @@ components:
 
     User:
       type: object
-      required: [id, name, email, skills]
+      required: [id, name, email, skills, avatarUrl]
       properties:
         id:
           type: integer
@@ -948,6 +1032,11 @@ components:
           type: array
           items:
             $ref: '#/components/schemas/UserSkill'
+        avatarUrl:
+          type: string
+          nullable: true
+          description: Relative URL of the profile picture (256 x 256 WebP), or null if the member has none. The URL changes whenever the picture changes.
+          example: /api/users/3/avatar?v=1765200000000    
 
     RegisterRequest:
       type: object
@@ -1011,7 +1100,7 @@ components:
             $ref: '#/components/schemas/UserSkill'
     PublicUser:
       type: object
-      required: [id, name, skills, averageRating, reviewCount]
+      required: [id, name, skills, averageRating, reviewCount, avatarUrl]
       properties:
         id:
           type: integer
@@ -1041,6 +1130,11 @@ components:
         reviewCount:
           type: integer
           description: Number of the reviews received as a teacher     
+        avatarUrl:
+          type: string
+          nullable: true
+          description: Relative URL of the profile picture (256 x 256 WebP), or null if the member has none. The URL changes whenever the picture changes.
+          example: /api/users/3/avatar?v=1765200000000
 
     PaginatedUsers:
       type: object
@@ -1136,12 +1230,17 @@ components:
 
     UserSummary:
       type: object
-      required: [id, name]
+      required: [id, name, avatarUrl]
       properties:
         id:
           type: integer
         name:
           type: string
+        avatarUrl:
+          type: string
+          nullable: true
+          description: Relative URL of the profile picture (256 x 256 WebP), or null if the member has none. The URL changes whenever the picture changes.
+          example: /api/users/3/avatar?v=1765200000000        
 
     Session:
       type: object
@@ -1210,7 +1309,7 @@ components:
 
     ChatUser:
       type: object
-      required: [id, name, online]
+      required: [id, name, online, avatarUrl]
       properties:
         id:
           type: integer
@@ -1219,6 +1318,11 @@ components:
         online:
           type: boolean
           description: Connected right now (live changes arrive through the `presence` event)
+        avatarUrl:
+          type: string
+          nullable: true
+          description: Relative URL of the profile picture (256 x 256 WebP), or null if the member has none. The URL changes whenever the picture changes.
+          example: /api/users/3/avatar?v=1765200000000        
 
     Message:
       type: object
@@ -1396,6 +1500,12 @@ components:
           example: Node.js
         category:
           $ref: '#/components/schemas/SkillCategory'          
+    
+    avatarUrl:
+      type: string
+      nullable: true
+      description: Relative URL of the profile picture (256 x 256 WebP), or null if the member has none. The URL changes whenever the picture changes.
+      example: /api/users/3/avatar?v=1765200000000    
     Error:
       type: object
       required: [message]

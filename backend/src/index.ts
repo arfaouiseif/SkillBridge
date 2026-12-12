@@ -11,6 +11,7 @@ import { conversationsRouter } from './routes/conversations';
 import { createServer } from 'http';
 import { initSocket } from './socket';
 import { recommendationsRouter } from './routes/recommendations';
+import { avatarsRouter } from './routes/avatars';
 
 const app = express();
 const PORT = Number(process.env.PORT) || 3000;
@@ -18,6 +19,7 @@ const PORT = Number(process.env.PORT) || 3000;
 app.use(cors({origin: 'http://localhost:4200' }));
 app.use(express.json());
 app.use('/api/auth', authRouter);
+app.use('/api/users', avatarsRouter);
 app.use('/api/users', usersRouter);
 app.use('/api/users', availabilityRouter);
 app.use('/api/skills', skillsRouter);

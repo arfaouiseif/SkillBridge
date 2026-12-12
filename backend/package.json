@@ -9,7 +9,8 @@
     "build": "tsc -p tsconfig.build.json",
     "start": "node dist/index.js",
     "seed": "tsx prisma/seed.ts",
-    "chat:listen": "tsx scripts/chat-listen.ts"
+    "chat:listen": "tsx scripts/chat-listen.ts",
+    "test-images": "tsx scripts/make-test-images.ts"
   },
   "keywords": [],
   "author": "",

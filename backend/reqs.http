@@ -677,3 +677,110 @@ Content-Type: application/json
     { "skillId": {{nodeSkill.response.body.id}}, "type": "teach", "level": "beginner", "mode": "online" }
   ]
 }
+
+
+### Upload a picture (expect 200 and an avatarUrl ending with ?v=<number>)
+PUT {{baseUrl}}/users/me/avatar
+Authorization: Bearer {{login.response.body.token}}
+Content-Type: multipart/form-data; boundary=----SkillBridge
+
+------SkillBridge
+Content-Disposition: form-data; name="avatar"; filename="avatar.jpg"
+Content-Type: image/jpeg
+
+< ./test-assets/avatar.jpg
+------SkillBridge--
+
+### The picture, with NO token (expect 200, image/webp, 256x256, circle centred)
+GET {{baseUrl}}/users/1/avatar
+
+### My profile now has the URL (expect avatarUrl not null)
+GET {{baseUrl}}/users/me
+Authorization: Bearer {{login.response.body.token}}
+
+### Seen by Karim on Sarah's public profile (expect the same avatarUrl)
+GET {{baseUrl}}/users/1
+Authorization: Bearer {{loginKarim.response.body.token}}
+
+### Karim's conversations (expect otherUser Sarah with her avatarUrl)
+GET {{baseUrl}}/conversations
+Authorization: Bearer {{loginKarim.response.body.token}}
+
+### Replace it with a PNG (expect 200 and a DIFFERENT ?v= value)
+PUT {{baseUrl}}/users/me/avatar
+Authorization: Bearer {{login.response.body.token}}
+Content-Type: multipart/form-data; boundary=----SkillBridge
+
+------SkillBridge
+Content-Disposition: form-data; name="avatar"; filename="avatar.png"
+Content-Type: image/png
+
+< ./test-assets/avatar.png
+------SkillBridge--
+
+### Too big (expect 413)
+PUT {{baseUrl}}/users/me/avatar
+Authorization: Bearer {{login.response.body.token}}
+Content-Type: multipart/form-data; boundary=----SkillBridge
+
+------SkillBridge
+Content-Disposition: form-data; name="avatar"; filename="big.png"
+Content-Type: image/png
+
+< ./test-assets/big.png
+------SkillBridge--
+
+### Not an image (expect 400 "not a valid image")
+PUT {{baseUrl}}/users/me/avatar
+Authorization: Bearer {{login.response.body.token}}
+Content-Type: multipart/form-data; boundary=----SkillBridge
+
+------SkillBridge
+Content-Disposition: form-data; name="avatar"; filename="fake.jpg"
+Content-Type: image/jpeg
+
+< ./test-assets/fake.jpg
+------SkillBridge--
+
+### Refused format (expect 400 "Only JPEG, PNG and WebP")
+PUT {{baseUrl}}/users/me/avatar
+Authorization: Bearer {{login.response.body.token}}
+Content-Type: multipart/form-data; boundary=----SkillBridge
+
+------SkillBridge
+Content-Disposition: form-data; name="avatar"; filename="icon.svg"
+Content-Type: image/svg+xml
+
+< ./test-assets/icon.svg
+------SkillBridge--
+
+### No file at all (expect 400)
+PUT {{baseUrl}}/users/me/avatar
+Authorization: Bearer {{login.response.body.token}}
+Content-Type: application/json
+
+{}
+
+### Without a token (expect 401)
+PUT {{baseUrl}}/users/me/avatar
+
+### A member without a picture (expect 404)
+GET {{baseUrl}}/users/2/avatar
+
+### Unknown member (expect 404)
+GET {{baseUrl}}/users/9999/avatar
+
+### Remove my picture (expect 204)
+DELETE {{baseUrl}}/users/me/avatar
+Authorization: Bearer {{login.response.body.token}}
+
+### Gone (expect 404)
+GET {{baseUrl}}/users/1/avatar
+
+### And avatarUrl is null again (expect null)
+GET {{baseUrl}}/users/me
+Authorization: Bearer {{login.response.body.token}}
+
+### Removing twice is fine (expect 204)
+DELETE {{baseUrl}}/users/me/avatar
+Authorization: Bearer {{login.response.body.token}}
