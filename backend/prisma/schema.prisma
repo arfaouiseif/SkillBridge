@@ -74,6 +74,8 @@ model User {
   reviewsWritten  Review[] @relation("ReviewsWritten")
 
   createdSkills Skill[] @relation("SkillsCreated")
+  avatarUpdatedAt DateTime? @map("avatar_updated_at") // null = no picture
+  avatar          Avatar?
 
   @@map("users")
 }
@@ -188,4 +190,12 @@ model Review {
 
   @@index([teacherId, createdAt])
   @@map("reviews")
+}
+
+model Avatar {
+  userId Int   @id @map("user_id")
+  data   Bytes // the processed 256x256 WebP
+  user   User  @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@map("avatars")
 }
