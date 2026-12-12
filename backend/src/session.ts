@@ -1,11 +1,12 @@
 import { Prisma } from '@prisma/client';
+import { toUserSummary, userSummarySelect } from './avatar';
 
-// Load the teacher, the learner and the skill with each session
+// Load the teacher, the learner, the skill and (only its id) the review of each session
 export const sessionInclude = {
-  teacher: { select: { id: true, name: true } },
-  learner: { select: { id: true, name: true } },
+  teacher: { select: userSummarySelect },
+  learner: { select: userSummarySelect },
   skill: true,
-  review: { select: {id: true}},
+  review: { select: { id: true } },
 } satisfies Prisma.SessionInclude;
 
 export type SessionWithRelations = Prisma.SessionGetPayload<{ include: typeof sessionInclude }>;
@@ -14,8 +15,8 @@ export type SessionWithRelations = Prisma.SessionGetPayload<{ include: typeof se
 export function toSessionResponse(s: SessionWithRelations) {
   return {
     id: s.id,
-    teacher: s.teacher,
-    learner: s.learner,
+    teacher: toUserSummary(s.teacher),
+    learner: toUserSummary(s.learner),
     skill: { id: s.skill.id, name: s.skill.name, category: s.skill.category },
     startAt: s.startAt.toISOString(),
     endAt: s.endAt.toISOString(),

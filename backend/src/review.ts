@@ -1,8 +1,9 @@
 import { Prisma } from '@prisma/client';
+import { toUserSummary, userSummarySelect } from './avatar';
 
 // Load the learner and, through the session, the skill
 export const reviewInclude = {
-  learner: { select: { id: true, name: true } },
+  learner: { select: userSummarySelect },
   session: { select: { skill: true } },
 } satisfies Prisma.ReviewInclude;
 
@@ -17,7 +18,7 @@ export function toReviewResponse(r: ReviewWithRelations) {
     comment: r.comment,
     tags: r.tags,
     createdAt: r.createdAt.toISOString(),
-    learner: r.learner,
+    learner: toUserSummary(r.learner),
     skill: {
       id: r.session.skill.id,
       name: r.session.skill.name,

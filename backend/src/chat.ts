@@ -2,6 +2,7 @@ import { Prisma } from '@prisma/client';
 import { toMessageResponse } from './message';
 import { isOnline } from './presence';
 import { prisma } from './prisma';
+import { toUserSummary, userSummarySelect } from './avatar';
 
 // The two ids in a fixed order: smaller first
 export function pairKey(a: number, b: number) {
@@ -13,8 +14,8 @@ export async function loadSummaries(userId: number, extraWhere: Prisma.Conversat
   const conversations = await prisma.conversation.findMany({
     where: { AND: [{ OR: [{ userAId: userId }, { userBId: userId }] }, extraWhere] },
     include: {
-      userA: { select: { id: true, name: true } },
-      userB: { select: { id: true, name: true } },
+      userA: { select: userSummarySelect },
+      userB: { select: userSummarySelect },
       messages: { orderBy: { id: 'desc' }, take: 1 }, // only the last message
     },
     orderBy: { updatedAt: 'desc' },
@@ -37,7 +38,7 @@ export async function loadSummaries(userId: number, extraWhere: Prisma.Conversat
     const last = c.messages[0];
     return {
       id: c.id,
-      otherUser: { id: other.id, name: other.name, online: isOnline(other.id) },
+      otherUser: { ...toUserSummary(other), online: isOnline(other.id) },
       lastMessage: last ? toMessageResponse(last) : null,
       unreadCount: unreadByConversation.get(c.id) ?? 0,
       updatedAt: c.updatedAt.toISOString(),
