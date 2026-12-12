@@ -1501,11 +1501,15 @@ components:
         category:
           $ref: '#/components/schemas/SkillCategory'          
     
-    avatarUrl:
-      type: string
-      nullable: true
-      description: Relative URL of the profile picture (256 x 256 WebP), or null if the member has none. The URL changes whenever the picture changes.
-      example: /api/users/3/avatar?v=1765200000000    
+    AvatarResponse:
+      type: object
+      required: [avatarUrl]
+      properties:
+        avatarUrl:
+          type: string
+          nullable: true
+          description: Relative URL of the profile picture (256 x 256 WebP), or null if the member has none. The URL changes whenever the picture changes.
+          example: /api/users/3/avatar?v=1765200000000   
     Error:
       type: object
       required: [message]
