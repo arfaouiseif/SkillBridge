@@ -1,0 +1,20 @@
+.check { margin: 24px 0 8px; padding: 4px 0 4px 20px; border-left: 3px solid var(--corail); }
+.check__head { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; max-width: 520px; }
+.check__title { font-size: 22px; }
+.check__count { font-size: 13px; font-weight: 600; color: var(--ardoise); }
+
+.check__bar { height: 4px; max-width: 520px; margin: 10px 0 0; background: var(--filet); }
+.check__bar span { display: block; height: 100%; background: var(--sarcelle); transition: width .3s ease; }
+.check__hint { margin: 10px 0 0; max-width: 520px; font-size: 13px; color: var(--ardoise); }
+
+.check__list { list-style: none; margin: 14px 0 0; padding: 0; max-width: 520px; }
+.check__item { display: flex; align-items: center; gap: 12px; padding: 10px 0; border-top: 1px solid var(--filet); font-size: 14px; }
+.check__mark { display: inline-flex; align-items: center; justify-content: center; flex: none; width: 20px; height: 20px; border: 1.5px solid var(--encre); border-radius: 50%; font-size: 12px; font-weight: 700; line-height: 1; }
+.check__item.is-done .check__mark { background: var(--sarcelle); border-color: var(--sarcelle); color: #fff; }
+.check__item.is-done .check__label { color: var(--ardoise); text-decoration: line-through; }
+.check__label { flex: 1; }
+.check__label small { margin-left: 4px; color: var(--ardoise); font-size: 12px; }
+.check__sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+.check__go { background: none; border: 0; border-bottom: 2px solid var(--corail); padding: 0 0 2px; font: 600 13px var(--font-body); color: var(--encre); cursor: pointer; }
+
+@media (prefers-reduced-motion: reduce) { .check__bar span { transition: none; } }

@@ -2,6 +2,7 @@
   <section class="profile__main">
     <span class="eyebrow">Mon profil</span>
     <h1 class="profile__title">Ce que tu sais, ce que tu cherches.</h1>
+    <app-onboarding-checklist />
     <app-avatar-uploader id="section-photo" />
     
     @if (loading()) {
@@ -37,13 +38,17 @@
         </div>
 
         <app-skill-editor
+          
+          id="section-teach"
           type="teach"
           title="J'enseigne"
           hint="Les compétences que tu peux transmettre, avec ton niveau."
           [(skills)]="teach"
+          
         />
 
-        <app-skill-editor
+        <app-skill-editor 
+          id="section-learn"
           type="learn"
           title="Je cherche"
           hint="Ce que tu veux apprendre, avec le niveau visé."
@@ -63,7 +68,7 @@
           }
         </div>
       </form>
-      <app-availability-editor />
+      <app-availability-editor id="section-availability" />
     }
   </section>
 

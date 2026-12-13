@@ -1,0 +1,43 @@
+@if (ready() && !complete()) {
+  <section class="check" aria-labelledby="check-title">
+    <div class="check__head">
+      <h2 class="check__title" id="check-title">Complète ton profil</h2>
+      <span class="check__count">{{ doneCount() }} / {{ steps().length }}</span>
+    </div>
+
+    <div
+      class="check__bar"
+      role="progressbar"
+      aria-labelledby="check-title"
+      aria-valuemin="0"
+      [attr.aria-valuemax]="steps().length"
+      [attr.aria-valuenow]="doneCount()"
+    >
+      <span [style.width.%]="(doneCount() / steps().length) * 100"></span>
+    </div>
+
+    <p class="check__hint">
+      Les correspondances et les réservations ont besoin de tes compétences et de tes disponibilités.
+    </p>
+
+    <ul class="check__list">
+      @for (s of steps(); track s.id) {
+        <li class="check__item" [class.is-done]="s.done">
+          <span class="check__mark" aria-hidden="true">{{ s.done ? '✓' : '' }}</span>
+          <span class="check__label">
+            {{ s.label }}
+            @if (s.optional) {
+              <small>(facultatif)</small>
+            }
+            @if (s.done) {
+              <span class="check__sr">, fait</span>
+            }
+          </span>
+          @if (!s.done) {
+            <button type="button" class="check__go" (click)="go(s.target)">{{ s.action }}</button>
+          }
+        </li>
+      }
+    </ul>
+  </section>
+}

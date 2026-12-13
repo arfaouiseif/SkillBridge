@@ -155,6 +155,7 @@ export class AvailabilityEditor {
   }
 
   private setRows(windows: AvailabilityWindow[]) {
+    this.api.mineCount.set(windows.length);
     this.rows.set(windows.map((w) => ({ id: this.nextId++, ...w })));
   }
 }
