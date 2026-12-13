@@ -2,6 +2,7 @@ import { Component, computed, inject } from '@angular/core';
 import { RouterLink, RouterLinkActive } from '@angular/router';
 import { Auth } from '../../core/auth';
 import { Chat } from '../../core/chat';
+import { Avatar } from '../avatar/avatar'
 
 @Component({
   imports: [RouterLink, RouterLinkActive],

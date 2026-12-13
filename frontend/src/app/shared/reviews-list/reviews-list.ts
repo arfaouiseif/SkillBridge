@@ -4,6 +4,7 @@ import { catchError, of, switchMap, tap } from 'rxjs';
 import { TAG_LABELS } from '../../core/labels';
 import { Review } from '../../core/models/api.models';
 import { Reviews } from '../../core/reviews';
+import { Avatar } from '../avatar/avatar';
 
 @Component({
   selector: 'app-reviews-list',

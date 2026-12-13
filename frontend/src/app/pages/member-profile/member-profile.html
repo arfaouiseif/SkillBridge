@@ -16,9 +16,14 @@
       @if (member(); as m) {
         <a class="member__back" routerLink="/explorer">← Explorer</a>
 
-        <span class="eyebrow">Profil</span>
-        <h1 class="member__name">{{ m.name }}</h1>
-        <p class="member__rating"><app-rating [value]="m.averageRating" [count]="m.reviewCount" /></p>
+        <div class="member__head">
+          <app-avatar [name]="m.name" [url]="m.avatarUrl" [size]="88" />
+          <div>
+            <span class="eyebrow">Profil</span>
+            <h1 class="member__name">{{ m.name }}</h1>
+            <p class="member__rating"><app-rating [value]="m.averageRating" [count]="m.reviewCount" /></p>
+          </div>
+        </div>
         @if (meta()) {
           <p class="member__meta">{{ meta() }}</p>
         }

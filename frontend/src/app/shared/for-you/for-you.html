@@ -17,6 +17,7 @@
         <li class="foryou__row">
           <div>
             <div class="foryou__who">
+              <app-avatar [name]="r.user.name" [url]="r.user.avatarUrl" [size]="36" />
               <a class="foryou__name" [routerLink]="['/membres', r.user.id]">{{ r.user.name }}</a>
               <app-rating [value]="r.user.averageRating" [count]="r.user.reviewCount" [compact]="true" />
             </div>

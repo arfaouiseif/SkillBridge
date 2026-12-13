@@ -8,6 +8,7 @@ import { SkillEditor } from '../../shared/skill-editor/skill-editor';
 import { RouterLink } from '@angular/router';
 import { AvailabilityEditor } from '../../shared/availability-editor/availability-editor';
 import { Rating } from '../../shared/rating/rating';
+import { Avatar } from '../../shared/avatar/avatar';
 @Component({
   imports: [ReactiveFormsModule, RouterLink , SkillEditor, AvailabilityEditor, Rating],
   selector: 'app-my-profile',

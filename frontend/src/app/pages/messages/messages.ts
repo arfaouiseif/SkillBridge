@@ -9,6 +9,7 @@ import { ApiError, ConversationSummary, Message } from '../../core/models/api.mo
 import { Realtime } from '../../core/realtime';
 import { formatInstant, tunisDay } from '../../core/time';
 import { TypingNotifier } from '../../core/typing';
+import { Avatar } from '../../shared/avatar/avatar';
 
 @Component({
   imports: [RouterLink],

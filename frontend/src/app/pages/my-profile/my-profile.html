@@ -85,6 +85,7 @@
           <li class="match">
             <div class="match__head">
               <div class="match__who">
+                <app-avatar [name]="m.user.name" [url]="m.user.avatarUrl" [size]="32" />                
                 <a class="match__name" [routerLink]="['/membres', m.user.id]">{{ m.user.name }}</a>
                 <app-rating [value]="m.user.averageRating" [count]="m.user.reviewCount" [compact]="true" />
               </div>      

@@ -46,3 +46,4 @@
   .book__title { font-size: 30px; }
 }
 .book__side app-rating { display: block; margin-top: 6px; }
+.book__side app-avatar { margin-bottom: 14px; }

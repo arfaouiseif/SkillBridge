@@ -13,3 +13,5 @@
   .top__row { grid-template-columns: 28px 1fr auto; }
   .top__level { display: none; }
 }
+
+.top__person { display: flex; align-items: center; gap: 10px; }

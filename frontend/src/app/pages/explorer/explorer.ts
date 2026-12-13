@@ -9,6 +9,7 @@ import { Users } from '../../core/users';
 import { Rating } from "../../shared/rating/rating";
 import { ForYou } from '../../shared/for-you/for-you';
 import { TopTeachers } from '../../shared/top-teachers/top-teachers';
+import { Avatar } from '../../shared/avatar/avatar';
 
 const PAGE_SIZE = 10;
 
@@ -73,6 +74,7 @@ export class Explorer {
         learns: learn?.skill?.name ?? null,
         rating: u.averageRating,
         reviews : u.reviewCount,
+        avatarUrl : u.avatarUrl,
       };
     }),
   );

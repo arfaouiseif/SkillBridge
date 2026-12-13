@@ -81,7 +81,10 @@
     <ul class="explorer__list" [class.is-loading]="loading()">
       @for (row of rows(); track row.id) {
         <li class="explorer__row">
-          <span class="explorer__name">{{ row.name }}</span>
+          <span class="explorer__who">
+            <app-avatar [name]="row.name" [url]="row.avatarUrl" [size]="36" />
+            <span class="explorer__name">{{ row.name }}</span>
+          </span>          
           <span class="explorer__teaches">{{ row.teaches }}</span>
           <span class="explorer__learns">{{ row.learns ? 'cherche ' + row.learns : '' }}</span>
                     <app-rating class="explorer__rating" [value]="row.rating" [count]="row.reviews" [compact]="true" />

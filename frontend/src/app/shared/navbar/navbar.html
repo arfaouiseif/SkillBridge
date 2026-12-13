@@ -19,7 +19,12 @@
 
   @if (auth.isLoggedIn()) {
     <div class="navbar__user">
-      <span class="navbar__name">{{ firstName() }}</span>
+      <a class="navbar__me" routerLink="/mon-profil">
+        @if (auth.user(); as me) {
+          <app-avatar [name]="me.name" [url]="me.avatarUrl" [size]="28" />
+        }
+        <span class="navbar__name">{{ firstName() }}</span>
+      </a>      
       <button class="navbar__logout" type="button" (click)="auth.logout()">Déconnexion</button>
     </div>
   } @else {

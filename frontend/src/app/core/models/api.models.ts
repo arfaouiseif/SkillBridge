@@ -25,6 +25,7 @@ export interface PublicUser {
   skills: UserSkill[];
   averageRating: number | null;
   reviewCount: number;
+  avatarUrl: string | null;
 }
 export interface User extends  Omit<PublicUser, 'averageRating' | 'reviewCount'>{ email: string; }
 
@@ -38,7 +39,7 @@ export interface AvailabilityWindow { weekday: number; startTime: string; endTim
 export interface TimeRange { startAt: string; endAt: string; }
 export interface TeacherAvailability { windows: AvailabilityWindow[]; busy: TimeRange[]; }
 
-export interface UserSummary { id: number; name: string; }
+export interface UserSummary { id: number; name: string;  avatarUrl: string | null; }
 export interface Session {
   id: number;
   teacher: UserSummary;
@@ -79,7 +80,7 @@ export interface Match {
   iTeachThem: Skill[];
 }
 
-export interface ChatUser { id: number; name: string; online: boolean; }
+export interface ChatUser { id: number; name: string; online: boolean; avatarUrl: string | null; }
 
 export interface Message {
   id: number;

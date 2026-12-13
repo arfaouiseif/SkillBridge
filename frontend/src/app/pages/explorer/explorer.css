@@ -83,3 +83,5 @@
 }
 .explorer__chip span { margin-left: 6px; color: var(--corail); }
   .explorer__teaches, .explorer__learns, .explorer__rating { grid-column: 1; text-align: left; }
+
+.explorer__who { display: flex; align-items: center; gap: 12px; }
