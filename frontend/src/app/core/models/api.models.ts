@@ -124,3 +124,5 @@ export interface PaginatedReviews { items: Review[]; page: number; pageSize: num
 
 export interface TopTeacher { user: PublicUser; score: number; }
 export interface RecommendedUser { user: PublicUser; score: number; matchScore: number; }
+
+export interface AvatarResponse { avatarUrl: string | null; }

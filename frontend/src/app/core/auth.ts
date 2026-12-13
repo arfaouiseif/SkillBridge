@@ -2,7 +2,7 @@ import { HttpClient } from '@angular/common/http';
 import { Service, computed, inject, signal } from '@angular/core';
 import { Router } from '@angular/router';
 import { tap } from 'rxjs';
-import { AuthResponse, LoginRequest, RegisterRequest, User, UpdateProfileRequest } from './models/api.models';
+import { AuthResponse, LoginRequest, RegisterRequest, User, UpdateProfileRequest, AvatarResponse } from './models/api.models';
 
 const TOKEN_KEY = 'sb_token';
 
@@ -33,6 +33,23 @@ export class Auth {
   
   updateProfile(body: UpdateProfileRequest) {
     return this.http.put<User>('/api/users/me', body).pipe(tap((u) => this.user.set(u)));
+  }
+  uploadAvatar(file: File) {
+    const body = new FormData();
+    body.append('avatar', file);
+    return this.http
+      .put<AvatarResponse>('/api/users/me/avatar', body)
+      .pipe(tap((res) => this.patchUser({ avatarUrl: res.avatarUrl })));
+  }
+
+  removeAvatar() {
+    return this.http
+      .delete<void>('/api/users/me/avatar')
+      .pipe(tap(() => this.patchUser({ avatarUrl: null })));
+  }
+
+  private patchUser(changes: Partial<User>) {
+    this.user.update((u) => (u ? { ...u, ...changes } : u));
   }
 
   logout() {

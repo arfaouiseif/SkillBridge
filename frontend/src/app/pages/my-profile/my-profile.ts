@@ -9,8 +9,9 @@ import { RouterLink } from '@angular/router';
 import { AvailabilityEditor } from '../../shared/availability-editor/availability-editor';
 import { Rating } from '../../shared/rating/rating';
 import { Avatar } from '../../shared/avatar/avatar';
+import { AvatarUploader } from '../../shared/avatar-uploader/avatar-uploader';
 @Component({
-  imports: [ReactiveFormsModule, RouterLink , SkillEditor, AvailabilityEditor, Rating,Avatar],
+  imports: [ReactiveFormsModule, RouterLink , SkillEditor, AvailabilityEditor, Rating,Avatar, AvatarUploader],
   selector: 'app-my-profile',
   styleUrl: './my-profile.css',
   templateUrl: './my-profile.html',
