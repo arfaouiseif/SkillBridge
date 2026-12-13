@@ -1,0 +1,9 @@
+.photo { display: flex; align-items: center; gap: 24px; margin: 28px 0 8px; padding: 20px 0; border-top: 1px solid var(--filet); border-bottom: 1px solid var(--filet); }
+.photo__title { font-size: 22px; }
+.photo__hint { margin: 2px 0 12px; font-size: 13px; color: var(--ardoise); }
+.photo__actions { display: flex; align-items: center; gap: 20px; }
+.photo__btn { padding: 9px 16px; font-size: 13px; }
+.photo__btn:disabled, .photo__remove:disabled { opacity: .5; cursor: default; }
+.photo__remove { background: none; border: 0; padding: 0; font: 500 13px var(--font-body); color: var(--ardoise); text-decoration: underline; cursor: pointer; }
+.photo__remove:hover:not(:disabled) { color: var(--encre); }
+.photo__ok { margin: 10px 0 0; font-size: 13px; font-weight: 500; color: var(--sarcelle); }

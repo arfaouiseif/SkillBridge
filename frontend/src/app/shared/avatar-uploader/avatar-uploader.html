@@ -1,0 +1,32 @@
+<section class="photo">
+  <app-avatar [name]="auth.user()?.name ?? ''" [url]="auth.user()?.avatarUrl" [size]="88" />
+
+  <div class="photo__body">
+    <h2 class="photo__title">Ma photo</h2>
+    <p class="photo__hint">JPEG, PNG ou WebP, 2 Mo maximum. Elle est recadrée en carré.</p>
+
+    <div class="photo__actions">
+      <input
+        #file
+        class="photo__input"
+        type="file"
+        accept="image/jpeg,image/png,image/webp"
+        hidden
+        (change)="onFile($event)"
+      />
+      <button type="button" class="btn btn-secondary photo__btn" [disabled]="busy()" (click)="file.click()">
+        {{ busy() ? 'Envoi…' : auth.user()?.avatarUrl ? 'Changer la photo' : 'Ajouter une photo' }}
+      </button>
+      @if (auth.user()?.avatarUrl) {
+        <button type="button" class="photo__remove" [disabled]="busy()" (click)="remove()">Retirer</button>
+      }
+    </div>
+
+    @if (error()) {
+      <p class="form-error" role="alert">{{ error() }}</p>
+    }
+    @if (message()) {
+      <p class="photo__ok" role="status">{{ message() }}</p>
+    }
+  </div>
+</section>

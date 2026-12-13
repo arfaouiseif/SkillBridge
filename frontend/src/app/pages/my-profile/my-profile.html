@@ -2,7 +2,8 @@
   <section class="profile__main">
     <span class="eyebrow">Mon profil</span>
     <h1 class="profile__title">Ce que tu sais, ce que tu cherches.</h1>
-
+    <app-avatar-uploader id="section-photo" />
+    
     @if (loading()) {
       <p class="profile__state">Chargement…</p>
     } @else {
