@@ -9,6 +9,7 @@ import { ApiError, Session } from '../../core/models/api.models';
 import { Sessions } from '../../core/sessions';
 import { formatSessionTime } from '../../core/time';
 import { ReviewForm } from '../../shared/review-form/review-form';
+import { Avatar } from '../../shared/avatar/avatar';
 
 type Tab = 'upcoming' | 'past';
 type NewStatus = 'accepted' | 'declined' | 'cancelled' | 'completed';

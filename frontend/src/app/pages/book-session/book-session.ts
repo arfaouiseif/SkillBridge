@@ -11,6 +11,7 @@ import { Sessions } from '../../core/sessions';
 import { BusyRange, DURATIONS, Slot, buildSlots, tunisDay } from '../../core/time';
 import { Users } from '../../core/users';
 import { Rating } from '../../shared/rating/rating';
+import { Avatar } from '../../shared/avatar/avatar';
 
 type LoadState = 'loading' | 'ready' | 'notfound' | 'error';
 const MAX_WEEKS = 8; // the API returns busy slots for the next 60 days

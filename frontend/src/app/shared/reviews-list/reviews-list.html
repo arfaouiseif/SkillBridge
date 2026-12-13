@@ -17,6 +17,7 @@
             <p class="review-item__comment">« {{ r.comment }} »</p>
           }
           <p class="review-item__meta">
+            <app-avatar [name]="r.learner.name" [url]="r.learner.avatarUrl" [size]="22" />
             {{ r.learner.name }} · {{ r.skill.name }} ·
             <span class="review-item__stars" [attr.aria-label]="r.rating + ' sur 5'">★ {{ r.rating }}</span>
           </p>

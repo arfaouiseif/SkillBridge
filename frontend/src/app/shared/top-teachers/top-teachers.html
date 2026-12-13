@@ -15,7 +15,10 @@
       @for (r of rows(); track r.user.id) {
         <li class="top__row">
           <span class="top__rank">{{ r.rank }}</span>
-          <a class="top__name" [routerLink]="['/membres', r.user.id]">{{ r.user.name }}</a>
+          <span class="top__person">
+            <app-avatar [name]="r.user.name" [url]="r.user.avatarUrl" [size]="32" />
+            <a class="top__name" [routerLink]="['/membres', r.user.id]">{{ r.user.name }}</a>
+          </span>  
           <span class="top__level">{{ r.level }}</span>
           <app-rating [value]="r.user.averageRating" [count]="r.user.reviewCount" />
         </li>

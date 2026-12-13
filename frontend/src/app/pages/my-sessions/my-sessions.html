@@ -40,12 +40,16 @@
             <span class="session__time">{{ r.when.range }}</span>
           </div>
 
-          <div class="session__body">
-            <p class="session__title">
-              {{ r.session.skill.name }} avec
-              <a class="session__link" [routerLink]="['/membres', r.other.id]">{{ r.other.name }}</a>
-            </p>
-            <p class="session__role">{{ r.iAmTeacher ? 'Tu enseignes' : 'Tu apprends' }}</p>
+            <div class="session__person">
+              <app-avatar [name]="r.other.name" [url]="r.other.avatarUrl" [size]="36" />
+              <div>
+                <p class="session__title">
+                  {{ r.session.skill.name }} avec
+                  <a class="session__link" [routerLink]="['/membres', r.other.id]">{{ r.other.name }}</a>
+                </p>
+                <p class="session__role">{{ r.iAmTeacher ? 'Tu enseignes' : 'Tu apprends' }}</p>
+              </div>
+            </div>
             @if (r.session.message) {
               <p class="session__message">« {{ r.session.message }} »</p>
             }

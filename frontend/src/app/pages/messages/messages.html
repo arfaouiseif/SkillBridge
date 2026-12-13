@@ -16,24 +16,27 @@
         @for (c of conversations(); track c.id) {
           <li>
             <a class="conv" [routerLink]="['/messages', c.id]" [class.is-active]="c.id === activeId()">
-              <span class="conv__top">
-                <span class="conv__name">
-                  {{ c.otherUser.name }}
-                  @if (c.otherUser.online) {
-                    <span class="dot" title="En ligne" aria-label="En ligne"></span>
+              <app-avatar [name]="c.otherUser.name" [url]="c.otherUser.avatarUrl" [size]="40" />
+              <span class="conv__text">
+                <span class="conv__top">
+                  <span class="conv__name">
+                    {{ c.otherUser.name }}
+                    @if (c.otherUser.online) {
+                      <span class="dot" title="En ligne" aria-label="En ligne"></span>
+                    }
+                  </span>
+                  @if (c.unreadCount > 0) {
+                    <span class="conv__new">{{ c.unreadCount }} {{ c.unreadCount > 1 ? 'nouveaux' : 'nouveau' }}</span>
                   }
                 </span>
-                @if (c.unreadCount > 0) {
-                  <span class="conv__new">{{ c.unreadCount }} {{ c.unreadCount > 1 ? 'nouveaux' : 'nouveau' }}</span>
-                }
-              </span>
-              <span class="conv__preview">
-                @if (c.lastMessage; as last) {
-                  {{ last.senderId === meId() ? 'Toi : ' : '' }}{{ last.body }}
-                } @else {
-                  Aucun message
-                }
-              </span>
+                <span class="conv__preview">
+                  @if (c.lastMessage; as last) {
+                    {{ last.senderId === meId() ? 'Toi : ' : '' }}{{ last.body }}
+                  } @else {
+                    Aucun message
+                  } 
+                </span>
+              </span>  
             </a>
           </li>
         }
@@ -48,6 +51,7 @@
       <header class="thread__head">
         <a class="thread__back" routerLink="/messages" aria-label="Retour aux conversations">←</a>
         @if (active(); as c) {
+          <app-avatar [name]="c.otherUser.name" [url]="c.otherUser.avatarUrl" [size]="40" />
           <a class="thread__name" [routerLink]="['/membres', c.otherUser.id]">{{ c.otherUser.name }}</a>
           <span class="thread__status">
             {{ otherTyping() ? 'écrit…' : c.otherUser.online ? 'en ligne' : 'hors ligne' }}

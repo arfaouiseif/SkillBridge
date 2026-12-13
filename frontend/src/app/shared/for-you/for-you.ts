@@ -5,6 +5,7 @@ import { catchError, of, switchMap, tap } from 'rxjs';
 import { RecommendedUser } from '../../core/models/api.models';
 import { Recommendations } from '../../core/recommendations';
 import { Rating } from '../rating/rating';
+import { Avatar } from '../avatar/avatar';
 
 @Component({
   imports: [RouterLink, Rating],

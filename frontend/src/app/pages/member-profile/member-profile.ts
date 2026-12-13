@@ -9,6 +9,7 @@ import { Auth } from '../../core/auth';
 import { Chat } from '../../core/chat';
 import { Rating } from '../../shared/rating/rating';
 import { ReviewsList } from '../../shared/reviews-list/reviews-list';
+import { Avatar } from '../../shared/avatar/avatar';
 
 type LoadState = 'loading' | 'ready' | 'notfound' | 'error';
 

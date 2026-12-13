@@ -127,6 +127,7 @@
             </section>
 
             <aside class="book__side">
+              <app-avatar [name]="m.name" [url]="m.avatarUrl" [size]="64" />              
               <h2 class="book__side-name">{{ m.name }}</h2>
               <app-rating [value]="m.averageRating" [count]="m.reviewCount" />
               @if (skill(); as s) {

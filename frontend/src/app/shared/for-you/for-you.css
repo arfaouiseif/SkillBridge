@@ -4,7 +4,7 @@
 
 .foryou__list { list-style: none; margin: 12px 0 0; padding: 0; border-top: 1px solid var(--filet); }
 .foryou__row { display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 14px 0; border-bottom: 1px solid var(--filet); }
-.foryou__who { display: flex; align-items: baseline; gap: 12px; }
+.foryou__who { display: flex; align-items: center; gap: 12px; }
 .foryou__name { font-family: var(--font-title); font-weight: 600; font-size: 18px; color: var(--encre); text-decoration: none; }
 .foryou__name:hover { border-bottom: 2px solid var(--corail); }
 .foryou__teaches { margin: 2px 0 0; font-size: 13px; color: var(--ardoise); }
