@@ -17,7 +17,7 @@ type LoadState = 'loading' | 'ready' | 'notfound' | 'error';
 const MAX_WEEKS = 8; // the API returns busy slots for the next 60 days
 
 @Component({
-  imports: [RouterLink, Rating],
+  imports: [RouterLink, Rating,Avatar],
   selector: 'app-book-session',
   styleUrl: './book-session.css',
   templateUrl: './book-session.html',

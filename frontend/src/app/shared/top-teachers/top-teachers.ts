@@ -9,7 +9,7 @@ import { Rating } from '../rating/rating';
 import { Avatar } from '../avatar/avatar';
 
 @Component({
-  imports: [RouterLink, Rating],
+  imports: [RouterLink, Rating, Avatar],
   selector: 'app-top-teachers',
   styleUrl: './top-teachers.css',
   templateUrl: './top-teachers.html',

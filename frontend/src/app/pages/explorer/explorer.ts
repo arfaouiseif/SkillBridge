@@ -14,7 +14,7 @@ import { Avatar } from '../../shared/avatar/avatar';
 const PAGE_SIZE = 10;
 
 @Component({
-  imports: [RouterLink,Rating, ForYou, TopTeachers ],
+  imports: [RouterLink,Rating, ForYou, TopTeachers,Avatar ],
   selector: 'app-explorer',
   styleUrl: './explorer.css',
   templateUrl: './explorer.html',

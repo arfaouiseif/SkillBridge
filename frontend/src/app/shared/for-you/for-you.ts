@@ -8,7 +8,7 @@ import { Rating } from '../rating/rating';
 import { Avatar } from '../avatar/avatar';
 
 @Component({
-  imports: [RouterLink, Rating],
+  imports: [RouterLink, Rating, Avatar],
   selector: 'app-for-you',
   styleUrl: './for-you.css',
   templateUrl: './for-you.html',

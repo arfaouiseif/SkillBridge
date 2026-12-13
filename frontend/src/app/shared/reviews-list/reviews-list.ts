@@ -7,6 +7,7 @@ import { Reviews } from '../../core/reviews';
 import { Avatar } from '../avatar/avatar';
 
 @Component({
+  imports: [Avatar],
   selector: 'app-reviews-list',
   styleUrl: './reviews-list.css',
   templateUrl: './reviews-list.html',

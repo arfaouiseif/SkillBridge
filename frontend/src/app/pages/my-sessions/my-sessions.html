@@ -40,6 +40,7 @@
             <span class="session__time">{{ r.when.range }}</span>
           </div>
 
+          <div class="session__body">
             <div class="session__person">
               <app-avatar [name]="r.other.name" [url]="r.other.avatarUrl" [size]="36" />
               <div>
@@ -57,7 +58,6 @@
               <a class="link session__meeting" [href]="r.session.meetingLink" target="_blank" rel="noopener">Rejoindre</a>
             }
           </div>
-
           <div class="session__side">
             <span [class]="'badge badge--' + r.session.status">{{ statusLabels[r.session.status] }}</span>
             <div class="session__actions">

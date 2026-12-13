@@ -15,7 +15,7 @@ type Tab = 'upcoming' | 'past';
 type NewStatus = 'accepted' | 'declined' | 'cancelled' | 'completed';
 
 @Component({
-  imports: [RouterLink, ReviewForm],
+  imports: [RouterLink, ReviewForm,Avatar],
   selector: 'app-my-sessions',
   styleUrl: './my-sessions.css',
   templateUrl: './my-sessions.html',

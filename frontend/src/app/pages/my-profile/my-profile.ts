@@ -10,7 +10,7 @@ import { AvailabilityEditor } from '../../shared/availability-editor/availabilit
 import { Rating } from '../../shared/rating/rating';
 import { Avatar } from '../../shared/avatar/avatar';
 @Component({
-  imports: [ReactiveFormsModule, RouterLink , SkillEditor, AvailabilityEditor, Rating],
+  imports: [ReactiveFormsModule, RouterLink , SkillEditor, AvailabilityEditor, Rating,Avatar],
   selector: 'app-my-profile',
   styleUrl: './my-profile.css',
   templateUrl: './my-profile.html',

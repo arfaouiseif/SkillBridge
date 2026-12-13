@@ -12,7 +12,7 @@ import { TypingNotifier } from '../../core/typing';
 import { Avatar } from '../../shared/avatar/avatar';
 
 @Component({
-  imports: [RouterLink],
+  imports: [RouterLink,Avatar],
   selector: 'app-messages',
   styleUrl: './messages.css',
   templateUrl: './messages.html',

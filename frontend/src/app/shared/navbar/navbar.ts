@@ -5,7 +5,7 @@ import { Chat } from '../../core/chat';
 import { Avatar } from '../avatar/avatar'
 
 @Component({
-  imports: [RouterLink, RouterLinkActive],
+  imports: [RouterLink, RouterLinkActive, Avatar],
   selector: 'app-navbar',
   styleUrl: './navbar.css',
   templateUrl: './navbar.html',

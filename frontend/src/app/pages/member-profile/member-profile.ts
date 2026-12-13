@@ -14,7 +14,7 @@ import { Avatar } from '../../shared/avatar/avatar';
 type LoadState = 'loading' | 'ready' | 'notfound' | 'error';
 
 @Component({
-  imports: [RouterLink ,Rating , ReviewsList],
+  imports: [RouterLink ,Rating , ReviewsList,Avatar],
   selector: 'app-member-profile',
   styleUrl: './member-profile.css',
   templateUrl: './member-profile.html',
