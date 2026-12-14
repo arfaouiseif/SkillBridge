@@ -12,9 +12,10 @@
       placeholder="Chercher une compétence…"
       [attr.aria-label]="title()"
       [value]="draft()"
-      (input)="draft.set($any($event.target).value); open.set(true)"
+      (input)="onType($any($event.target).value)"
       (focus)="open.set(true)"
       (blur)="open.set(false)"
+      (keydown.enter)="onEnter($event)"
       (keydown.escape)="open.set(false)"
     />
 
@@ -30,9 +31,64 @@
         } @empty {
           <li class="editor__none">{{ searching() ? 'Recherche…' : 'Aucune compétence trouvée.' }}</li>
         }
+        @if (canCreate()) {
+          <li>
+            <button type="button" role="option" class="editor__create" (mousedown)="$event.preventDefault(); startCreate()">
+              + Ajouter « {{ cleanDraft() }} » comme nouvelle compétence
+            </button>
+          </li>
+        }
       </ul>
     }
   </div>
+
+  @if (notice()) {
+    <p class="editor__notice" role="status">{{ notice() }}</p>
+  }
+
+  @if (creating()) {
+    <div class="newskill">
+      <h3 class="newskill__title">Nouvelle compétence</h3>
+      <p class="newskill__hint">Elle rejoint le catalogue et devient visible pour tous les membres.</p>
+
+      <label class="newskill__field">
+        <span class="newskill__label">Nom</span>
+        <input
+          class="field"
+          type="text"
+          maxlength="40"
+          autocomplete="off"
+          [value]="newName()"
+          (input)="newName.set($any($event.target).value)"
+          (keydown.enter)="$event.preventDefault(); create()"
+        />
+      </label>
+      @if (nameError()) {
+        <p class="form-error">{{ nameError() }}</p>
+      }
+
+      <label class="newskill__field">
+        <span class="newskill__label">Catégorie</span>
+        <select #categorySelect class="newskill__select" (change)="newCategory.set($any($event.target).value)">
+          <option value="" [selected]="newCategory() === ''" disabled>Choisir une catégorie…</option>
+          @for (c of categories; track c[0]) {
+            <option [value]="c[0]" [selected]="newCategory() === c[0]">{{ c[1] }}</option>
+          }
+        </select>
+      </label>
+
+      @if (createError()) {
+        <p class="form-error" role="alert">{{ createError() }}</p>
+      }
+
+      <div class="newskill__actions">
+        <button type="button" class="btn btn-primary" [disabled]="!canSubmit()" (click)="create()">
+          {{ creatingBusy() ? 'Création…' : 'Créer et ajouter' }}
+        </button>
+        <button type="button" class="newskill__cancel" (click)="cancelCreate()">Annuler</button>
+      </div>
+    </div>
+  }
 
   <ul class="editor__list">
     @for (s of skills(); track s.skillId) {
